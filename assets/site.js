@@ -82,7 +82,7 @@
     }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
 
     document.querySelectorAll(
-      ".reason,.card,.step,.onb .s,.tl li,.pet,.five,.price-card,.article-card,.faq details,.prose h2,.prose .callout"
+      ".article-card,.prose h2,.prose .callout"
     ).forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
   }
 })();
