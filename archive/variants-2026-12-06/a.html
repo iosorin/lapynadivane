@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дневной сад для собак в Екатеринбурге: 5 собак, сезон 4 недели</title>
+<meta name="description" content="Дневной сад для собак в Екатеринбурге: постоянная группа из пяти, три прогулки, трансфер и питание по аллерго-карте. Сезон — 4 недели, 12 посещений, 20 000 ₽.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F4F5F7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- токены ---------- */
+:root{
+  --bg:#F4F5F7;
+  --bg-2:#ECEEF1;
+  --paper:#FFFFFF;
+  --ink:#111214;
+  --ink-2:#31363D;
+  --ink-3:#666C74;
+  --line:#DCDFE4;
+  --line-2:#C2C7CE;
+  --accent:#1D4ED8;
+  --accent-d:#163FB0;
+  --sans:"Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --pad:clamp(18px,4.6vw,44px);
+  --gap:24px;
+  --max:1280px;
+  --top:56px;
+  --sec-b:clamp(56px,7vw,104px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.55;font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ---------- мелкая типографика ---------- */
+.lbl{font-family:var(--mono);font-size:11px;line-height:1.35;font-weight:400;color:var(--ink-3)}
+.sec-head .mono,.meta{font-family:var(--mono);font-size:11.5px;line-height:1.35;color:var(--ink-3)}
+p{max-width:64ch}
+.lede{font-size:clamp(17px,1.5vw,19px);line-height:1.5;color:var(--ink-2);max-width:46ch}
+
+/* ---------- шапка ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--bg)}
+.top .wrap{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  min-height:var(--top);border-bottom:1px solid var(--line-2);
+}
+.brand{font-size:16px;font-weight:600;letter-spacing:-.015em;white-space:nowrap}
+.top-meta{display:none;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.top-link{
+  font-size:14px;font-weight:500;text-decoration:none;color:var(--accent);
+  border-bottom:1px solid rgba(29,78,216,.45);padding-bottom:2px;white-space:nowrap;
+  transition:border-color .16s ease,color .16s ease;
+}
+.top-link:hover{border-bottom-color:var(--accent)}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(32px,4.4vw,60px)}
+.hero-grid{margin-top:clamp(26px,3vw,40px);row-gap:36px}
+.hero-main{grid-column:1/9}
+h1{
+  font-size:clamp(34px,4.9vw,64px);line-height:1.02;font-weight:500;
+  letter-spacing:-.035em;text-wrap:balance;max-width:20ch;
+}
+.lede{margin-top:clamp(18px,2vw,26px)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:clamp(24px,2.6vw,34px)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:52px;padding:0 26px;border-radius:2px;
+  background:var(--accent);color:#fff;text-decoration:none;
+  font-family:var(--sans);font-size:15.5px;font-weight:500;letter-spacing:-.005em;
+  transition:background-color .16s ease;
+}
+.btn:hover{background:var(--accent-d)}
+.btn--light{background:#fff;color:var(--ink)}
+.btn--light:hover{background:#E7EBFF}
+.link-quiet{
+  font-size:14.5px;color:var(--ink-2);text-decoration:none;
+  border-bottom:1px solid var(--line-2);padding-bottom:2px;transition:color .16s,border-color .16s;
+}
+.link-quiet:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* табличка «12 посещений» */
+.plate{grid-column:9/13;align-self:end;width:100%;max-width:400px;justify-self:end;border-top:1px solid var(--ink);padding-top:14px}
+.plate-top{display:flex;justify-content:space-between;gap:12px}
+.plate-top .lbl{color:var(--ink)}
+.matrix{display:grid;grid-template-columns:2.1rem repeat(4,minmax(0,1fr));gap:4px;margin-top:12px}
+.m-corner{grid-column:1;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 6px 4px 0;font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+.m-col{display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+.m-row{display:flex;align-items:center;font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
+.cell{height:36px;background:var(--ink)}
+@keyframes cell-in{from{opacity:0;transform:scaleX(.2)}to{opacity:1;transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){
+  .cell{transform-origin:left center;animation:cell-in .5s cubic-bezier(.22,.7,.24,1) both;animation-delay:calc(var(--i) * 38ms + 80ms)}
+}
+.plate-foot{margin-top:12px;font-family:var(--mono);font-size:10.5px;line-height:1.5;color:var(--ink-3)}
+
+/* полоса цифр */
+.hcells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line-2);margin-top:clamp(36px,4.4vw,64px)}
+.hcell{padding:16px 0 20px 22px;border-left:1px solid var(--line)}
+.hcell:first-child{border-left:0;padding-left:0}
+.hval{font-family:var(--mono);font-size:clamp(19px,2.1vw,27px);font-weight:500;line-height:1.15;letter-spacing:-.045em;margin-top:8px}
+.hnote{font-family:var(--mono);font-size:10.5px;line-height:1.4;color:var(--ink-3);margin-top:6px}
+
+/* ---------- секции ---------- */
+.sec{padding-bottom:var(--sec-b)}
+.sec > .wrap{border-top:1px solid var(--ink);padding-top:clamp(26px,3vw,40px)}
+.sec-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;margin-bottom:clamp(28px,3.4vw,48px)}
+.sec-head h2{grid-column:1/9}
+.sec-head .meta{grid-column:9/13;text-align:right;padding-bottom:6px}
+h2{font-size:clamp(25px,2.7vw,36px);line-height:1.08;font-weight:500;letter-spacing:-.03em;text-wrap:balance;max-width:24ch}
+h3{font-size:clamp(17px,1.4vw,19px);line-height:1.25;font-weight:500;letter-spacing:-.015em}
+
+/* ---------- запуск: спецификация + липкая колонка ---------- */
+.run-wrap{border-top:1px solid var(--ink);padding-top:clamp(26px,3vw,40px);padding-bottom:var(--sec-b)}
+.run{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start}
+.run-main{grid-column:1/9}
+.spec{border-top:1px solid var(--line);margin-top:22px}
+.spec-row{
+  display:grid;grid-template-columns:3rem minmax(0,1fr) minmax(0,1.15fr);column-gap:20px;
+  padding:15px 0 16px;border-bottom:1px solid var(--line);align-items:baseline;
+}
+.spec-i{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.spec-k{font-size:15.5px;font-weight:500;letter-spacing:-.01em}
+.spec-v{font-family:var(--mono);font-size:13.5px;line-height:1.45;color:var(--ink);letter-spacing:-.01em}
+.spec-n{grid-column:3;font-size:13px;line-height:1.45;color:var(--ink-3);margin-top:4px}
+
+/* липкая колонка */
+.rail{grid-column:10/13;position:sticky;top:calc(var(--top) + 20px)}
+.rail-in{border-top:1px solid var(--ink);padding-top:14px}
+.rail-price{font-family:var(--mono);font-size:clamp(26px,2.6vw,34px);font-weight:500;line-height:1.1;letter-spacing:-.05em;margin-top:10px}
+.rail-sub{font-family:var(--mono);font-size:10.5px;line-height:1.45;color:var(--ink-3);margin-top:8px}
+.rail-list{margin-top:18px;border-top:1px solid var(--line)}
+.rail-list > div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.rail-list dt{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.rail-list dd{font-family:var(--mono);font-size:13px;font-weight:500}
+.rail .btn{width:100%;margin-top:20px}
+.rail-foot{font-family:var(--mono);font-size:10.5px;line-height:1.5;color:var(--ink-3);margin-top:12px}
+
+/* «почему пять» */
+.block-2{border-top:1px solid var(--line);margin-top:clamp(40px,4.6vw,64px);padding-top:clamp(24px,3vw,36px)}
+.block-2 .row{row-gap:32px}
+.b2-copy{grid-column:1/7}
+.b2-copy p + p{margin-top:14px}
+.b2-copy p{font-size:16.5px;color:var(--ink-2);max-width:52ch}
+.b2-fig{grid-column:8/13}
+.fig-row{display:flex;align-items:baseline;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+.fig-row:last-child{border-bottom:1px solid var(--line)}
+.fig-n{font-family:var(--mono);font-size:clamp(24px,2.6vw,32px);font-weight:500;letter-spacing:-.05em;min-width:2.4ch}
+.fig-k{font-size:13.5px;line-height:1.35;color:var(--ink-3)}
+
+/* ---------- последовательность дня ---------- */
+.seq-lead{margin-bottom:clamp(24px,3vw,36px);max-width:52ch;color:var(--ink-2)}
+.seq{border-top:1px solid var(--line)}
+.seq li{
+  display:grid;grid-template-columns:3.4rem minmax(0,.95fr) minmax(0,1.35fr);column-gap:22px;
+  padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline;
+}
+.seq-n{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.seq-t{font-size:16.5px;font-weight:500;letter-spacing:-.012em}
+.seq-d{font-size:14.5px;line-height:1.5;color:var(--ink-3)}
+
+/* ---------- питание и здоровье ---------- */
+.two{border-top:1px solid var(--line);padding-top:clamp(22px,2.6vw,32px);row-gap:32px}
+.two > div{grid-column:span 6}
+.two > div + div{padding-left:clamp(0px,2vw,32px);border-left:1px solid var(--line)}
+.two p{margin-top:12px;font-size:15.5px;line-height:1.55;color:var(--ink-2);max-width:44ch}
+.two .lbl{display:block;margin-bottom:8px}
+
+/* ---------- личная карта ---------- */
+.card-grid{row-gap:32px;align-items:start}
+.card-copy{grid-column:1/6}
+.card-copy p{font-size:16.5px;color:var(--ink-2);max-width:44ch}
+.card-copy p + p{margin-top:14px}
+.card-spec{grid-column:7/12;background:var(--paper);border:1px solid var(--line-2);padding:22px 22px 18px}
+.card-spec .lbl{color:var(--ink);border-bottom:1px solid var(--line-2);padding-bottom:10px;display:block}
+.field{margin-top:18px}
+.field span{font-family:var(--mono);font-size:10px;line-height:1.2;color:var(--ink-3);letter-spacing:.02em}
+.field i{display:block;height:26px;border-bottom:1px solid var(--line-2)}
+.field--tall i{height:50px}
+.card-foot{margin-top:18px;font-family:var(--mono);font-size:10px;line-height:1.4;color:var(--ink-3)}
+
+/* ---------- правила ---------- */
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px)}
+.rule{border-top:1px solid var(--line);padding:18px 0 22px;display:flex;gap:16px;align-items:baseline}
+.rule-n{font-family:var(--mono);font-size:11px;color:var(--ink-3);flex:0 0 auto;padding-top:3px}
+.rule-b h3{font-size:16px}
+.rule-b p{margin-top:7px;font-size:14.5px;line-height:1.5;color:var(--ink-3);max-width:46ch}
+
+/* ---------- цена ---------- */
+.price{background:var(--accent);color:#fff;padding-bottom:0;margin-bottom:var(--sec-b)}
+.price > .wrap{border-top:1px solid rgba(255,255,255,.45);padding-top:clamp(38px,4.4vw,60px);padding-bottom:clamp(44px,5vw,68px)}
+.price .lbl{color:rgba(255,255,255,.86)}
+.price-grid{row-gap:34px}
+.price-main{grid-column:1/6}
+.price-num{font-family:var(--mono);font-size:clamp(46px,6.4vw,86px);line-height:1;font-weight:500;letter-spacing:-.055em;margin-top:14px}
+.price-sub{margin-top:16px;font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.86);max-width:26ch}
+.price-list{grid-column:7/13}
+.price-list li{border-top:1px solid rgba(255,255,255,.32);padding:11px 0;font-size:15px;line-height:1.4;display:flex;gap:14px;align-items:baseline}
+.price-list li:last-child{border-bottom:1px solid rgba(255,255,255,.32)}
+.price-list .mono{font-size:10.5px;color:rgba(255,255,255,.75);flex:0 0 auto;min-width:2.4em}
+.price-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:clamp(30px,3.6vw,46px);padding-top:clamp(22px,2.6vw,30px);border-top:1px solid rgba(255,255,255,.32)}
+.price-cta .mono{font-size:10.5px;line-height:1.5;color:rgba(255,255,255,.86);max-width:44ch}
+
+/* ---------- вопросы ---------- */
+.faq{border-top:1px solid var(--line)}
+.q{border-top:1px solid var(--line)}
+.q summary{
+  display:flex;justify-content:space-between;align-items:baseline;gap:24px;
+  padding:19px 0;cursor:pointer;list-style:none;
+  font-size:clamp(16px,1.45vw,18.5px);font-weight:500;letter-spacing:-.015em;line-height:1.3;
+}
+.q summary::-webkit-details-marker{display:none}
+.q summary::marker{content:""}
+.q-mark{position:relative;flex:0 0 auto;width:11px;height:11px;top:-1px}
+.q-mark::before,.q-mark::after{content:"";position:absolute;background:var(--ink-3);transition:transform .18s ease,opacity .18s ease}
+.q-mark::before{left:0;top:5px;width:11px;height:1px}
+.q-mark::after{left:5px;top:0;width:1px;height:11px}
+.q[open] .q-mark::after{transform:rotate(90deg);opacity:0}
+.q[open] summary{color:var(--ink)}
+.q-a{padding:0 0 22px}
+.q-a p{font-size:15.5px;line-height:1.55;color:var(--ink-2);max-width:62ch}
+
+/* ---------- запись ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0;border-top:1px solid var(--line)}
+.step{padding:18px 20px 4px 22px;border-left:1px solid var(--line)}
+.step:first-child{border-left:0;padding-left:0}
+.step-n{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.step h3{margin-top:9px;font-size:17px}
+.step p{margin-top:8px;font-size:14px;line-height:1.5;color:var(--ink-3);max-width:30ch}
+.sign-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:clamp(30px,3.6vw,44px);border-top:1px solid var(--line);padding-top:clamp(22px,2.6vw,30px)}
+.sign-mail{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:3px}
+.sign-mail:hover{border-bottom-color:var(--ink)}
+
+/* ---------- футер ---------- */
+.foot > .wrap{border-top:1px solid var(--ink);padding-top:clamp(24px,3vw,34px);padding-bottom:clamp(34px,4vw,52px)}
+.foot-grid{row-gap:26px}
+.foot-brand{grid-column:1/5}
+.foot-brand .brand{font-size:17px}
+.foot-brand p{margin-top:8px;font-family:var(--mono);font-size:10.5px;line-height:1.5;color:var(--ink-3)}
+.foot-contacts{grid-column:6/9;display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+.foot-contacts a{font-family:var(--mono);font-size:12px;text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:2px}
+.foot-contacts a:hover{border-bottom-color:var(--ink)}
+.foot-note{grid-column:10/13}
+.foot-note p{font-size:12.5px;line-height:1.5;color:var(--ink-3);max-width:34ch}
+
+/* ---------- планшет ---------- */
+@media (max-width:1023px){
+  .top-meta{display:none}
+  .hero-main{grid-column:1/13}
+  .plate{grid-column:1/8;justify-self:start;max-width:420px;margin-top:4px}
+  .run-main{grid-column:1/13}
+  .rail{grid-column:1/13;position:static;margin-top:clamp(34px,4vw,48px)}
+  .rail-in{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;align-items:start}
+  .rail-top{grid-column:1}
+  .rail-list{grid-column:2;margin-top:0}
+  .rail .btn{grid-column:1;margin-top:16px;width:auto;justify-self:start}
+  .rail-foot{grid-column:1;margin-top:8px}
+  .b2-copy{grid-column:1/13}
+  .b2-fig{grid-column:1/10}
+  .two > div{grid-column:1/13}
+  .two > div + div{padding-left:0;border-left:0}
+  .card-copy{grid-column:1/6}
+  .card-spec{grid-column:6/13}
+  .price-main{grid-column:1/7}
+  .price-list{grid-column:1/13}
+  .price-sub{max-width:40ch}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step:nth-child(3){border-left:0;padding-left:0}
+  .step:nth-child(1),.step:nth-child(2){padding-bottom:24px}
+  .step:nth-child(3),.step:nth-child(4){border-top:1px solid var(--line);padding-bottom:0}
+  .foot-brand{grid-column:1/6}
+  .foot-contacts{grid-column:6/13}
+  .foot-note{grid-column:1/13}
+  .foot-note p{max-width:52ch}
+}
+
+/* ---------- мобильный ---------- */
+@media (max-width:719px){
+  body{font-size:16px}
+  .row,.sec-head{display:block}
+  .sec-head .meta{text-align:left;padding-bottom:0;margin-top:10px}
+  .hero-grid > * + *{margin-top:36px}
+  h1{max-width:none}
+  .cta-row{display:block}
+  .cta-row .btn{width:100%}
+  .cta-row .link-quiet{display:inline-block;margin-top:18px}
+  .plate{max-width:none}
+  .hcells{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hcell{padding:14px 0 16px 16px}
+  .hcell:nth-child(odd){border-left:0;padding-left:0}
+  .hcell:nth-child(n+3){border-top:1px solid var(--line)}
+  .hval{font-size:20px;letter-spacing:-.04em}
+  .spec-row{grid-template-columns:2.2rem minmax(0,1fr);row-gap:4px}
+  .spec-n{grid-column:2}
+  .spec-v{grid-column:2;font-size:13px}
+  .seq li{grid-template-columns:2.4rem minmax(0,1fr);row-gap:4px;padding:14px 0}
+  .seq-d{grid-column:2;font-size:14px}
+  .seq-t{font-size:16px}
+  .block-2 .row,.two,.card-grid,.foot-grid{row-gap:28px}
+  .two > div + div{border-top:1px solid var(--line);padding-top:24px}
+  .two > div{padding-left:0;border-left:0}
+  .card-spec{padding:18px}
+  .rules{grid-template-columns:minmax(0,1fr)}
+  .rail-in{grid-template-columns:minmax(0,1fr)}
+  .rail-top,.rail-list,.rail .btn,.rail-foot{grid-column:1}
+  .rail-list{margin-top:16px}
+  .rail .btn{width:100%;margin-top:20px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .step{border-left:0;padding-left:0;padding-bottom:20px}
+  .step + .step{border-top:1px solid var(--line);padding-top:18px}
+  .step:nth-child(3){padding-bottom:20px}
+  .step:nth-child(4){border-top:1px solid var(--line)}
+  .price-main,.price-list{grid-column:1}
+  .price-num{font-size:clamp(42px,13vw,64px)}
+  .foot-brand,.foot-contacts,.foot-note{grid-column:1}
+  .sign-cta{display:block}
+  .sign-cta .btn{width:100%}
+  .sign-mail{display:inline-block;margin-top:18px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="brand">Лапы на диване</span>
+    <span class="top-meta">дневной сад для собак, Екатеринбург</span>
+    <a class="top-link" href="https://t.me/lapy_na_divane" target="_blank" rel="noopener">Записаться</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ ПЕРВЫЙ ЭКРАН ============ -->
+  <section class="hero" id="start">
+    <div class="wrap">
+      <div class="hero-grid row">
+        <div class="hero-main">
+          <h1>Дневной сад для собак: одна группа на весь сезон</h1>
+          <p class="lede">Собака приезжает утром и возвращается домой вечером. Пять собак в постоянном составе, три прогулки, питание и трансфер — в сезоне из четырёх недель.</p>
+          <div class="cta-row">
+            <a class="btn" href="https://t.me/lapy_na_divane" target="_blank" rel="noopener">Записаться на знакомство</a>
+            <a class="link-quiet" href="#season">Параметры сезона</a>
+          </div>
+        </div>
+
+        <div class="plate">
+          <div class="plate-top">
+            <span class="lbl">12 посещений</span>
+            <span class="lbl">группа А</span>
+          </div>
+          <div class="matrix" aria-hidden="true">
+            <span class="m-corner">нед.</span>
+            <span class="m-col">1</span><span class="m-col">2</span><span class="m-col">3</span><span class="m-col">4</span>
+            <span class="m-row">пн</span>
+            <span class="cell" style="--i:0"></span><span class="cell" style="--i:1"></span><span class="cell" style="--i:2"></span><span class="cell" style="--i:3"></span>
+            <span class="m-row">ср</span>
+            <span class="cell" style="--i:4"></span><span class="cell" style="--i:5"></span><span class="cell" style="--i:6"></span><span class="cell" style="--i:7"></span>
+            <span class="m-row">пт</span>
+            <span class="cell" style="--i:8"></span><span class="cell" style="--i:9"></span><span class="cell" style="--i:10"></span><span class="cell" style="--i:11"></span>
+          </div>
+          <p class="plate-foot">Три дня в неделю, четыре недели. У группы Б свои дни — вторник, четверг, суббота.</p>
+        </div>
+      </div>
+
+      <div class="hcells">
+        <div class="hcell">
+          <p class="lbl">сезон</p>
+          <p class="hval">4 недели</p>
+          <p class="hnote">12 посещений</p>
+        </div>
+        <div class="hcell">
+          <p class="lbl">группа</p>
+          <p class="hval">5 собак</p>
+          <p class="hnote">постоянный состав</p>
+        </div>
+        <div class="hcell">
+          <p class="lbl">мест в саду</p>
+          <p class="hval">10</p>
+          <p class="hnote">две группы</p>
+        </div>
+        <div class="hcell">
+          <p class="lbl">стоимость</p>
+          <p class="hval">20 000 ₽</p>
+          <p class="hnote">всё включено</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ПАСПОРТ + ПОЧЕМУ ПЯТЬ, с липкой колонкой ============ -->
+  <div class="wrap run-wrap">
+    <div class="run">
+      <div class="run-main">
+
+        <section id="season" style="padding-bottom:0">
+          <div class="sec-head">
+            <h2>Паспорт сезона</h2>
+            <p class="meta">8 параметров</p>
+          </div>
+
+          <div class="spec">
+            <div class="spec-row">
+              <span class="spec-i">01</span>
+              <span class="spec-k">Формат</span>
+              <span class="spec-v">дневной сад</span>
+              <p class="spec-n">Собака приезжает утром и возвращается домой вечером.</p>
+            </div>
+            <div class="spec-row">
+              <span class="spec-i">02</span>
+              <span class="spec-k">Сезон</span>
+              <span class="spec-v">4 недели</span>
+              <p class="spec-n">12 посещений по закреплённым за группой дням.</p>
+            </div>
+            <div class="spec-row">
+              <span class="spec-i">03</span>
+              <span class="spec-k">Группа</span>
+              <span class="spec-v">5 собак</span>
+              <p class="spec-n">Состав не меняется от визита к визиту.</p>
+            </div>
+            <div class="spec-row">
+              <span class="spec-i">04</span>
+              <span class="spec-k">Группы</span>
+              <span class="spec-v">А: пн, ср, пт. Б: вт, чт, сб</span>
+              <p class="spec-n">Дни не пересекаются: в саду всегда одна группа.</p>
+            </div>
+            <div class="spec-row">
+              <span class="spec-i">05</span>
+              <span class="spec-k">Места</span>
+              <span class="spec-v">10 постоянных</span>
+              <p class="spec-n">По пять на каждую группу.</p>
+            </div>
+            <div class="spec-row">
+              <span class="spec-i">06</span>
+              <span class="spec-k">Трансфер</span>
+              <span class="spec-v">из дома и обратно</span>
+              <p class="spec-n">Забираем утром, привозим вечером.</p>
+            </div>
+            <div class="spec-row">
+              <span class="spec-i">07</span>
+              <span class="spec-k">Питание</span>
+              <span class="spec-v">по аллерго-карте</span>
+              <p class="spec-n">Что собака ест дома и что ей нельзя.</p>
+            </div>
+            <div class="spec-row">
+              <span class="spec-i">08</span>
+              <span class="spec-k">Стоимость</span>
+              <span class="spec-v">20 000 ₽ за сезон</span>
+              <p class="spec-n">Всё из списка включено, отдельного дня в прайсе нет.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="five" class="block-2">
+          <div class="sec-head">
+            <h2>Почему в группе пять собак</h2>
+            <p class="meta">пять и десять</p>
+          </div>
+
+          <div class="row">
+            <div class="b2-copy">
+              <p>Пять — столько собак можно видеть одновременно. Не по именам, а по поведению: как входит в группу, с кем идёт рядом, когда устаёт и когда просит паузу.</p>
+              <p>Второй довод — расписание. Две группы по пять занимают разные дни, поэтому в саду в один день одна собачья компания, а не десять собак разом.</p>
+              <p>Место закрепляется на сезон: состав не меняется от визита к визиту, и к третьей неделе собака уже знает, кто будет рядом.</p>
+            </div>
+            <div class="b2-fig">
+              <div class="fig-row">
+                <span class="fig-n">5</span>
+                <span class="fig-k">собак в группе</span>
+              </div>
+              <div class="fig-row">
+                <span class="fig-n">2</span>
+                <span class="fig-k">группы, разные дни недели</span>
+              </div>
+              <div class="fig-row">
+                <span class="fig-n">10</span>
+                <span class="fig-k">постоянных мест в саду</span>
+              </div>
+              <div class="fig-row">
+                <span class="fig-n">1</span>
+                <span class="fig-k">группа в саду в один день</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <aside class="rail" aria-label="Сезон и стоимость">
+        <div class="rail-in">
+          <div class="rail-top">
+            <p class="lbl">сезон</p>
+            <p class="rail-price">4 недели</p>
+            <p class="rail-price">20 000 ₽</p>
+            <p class="rail-sub">всё включено, оплата до первого дня</p>
+          </div>
+          <dl class="rail-list">
+            <div><dt>посещений</dt><dd>12</dd></div>
+            <div><dt>собак в группе</dt><dd>5</dd></div>
+            <div><dt>постоянных мест</dt><dd>10</dd></div>
+          </dl>
+          <a class="btn" href="https://t.me/lapy_na_divane" target="_blank" rel="noopener">Записаться на знакомство</a>
+          <p class="rail-foot">Решение принимают до оплаты.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ============ ДЕНЬ СОБАКИ ============ -->
+  <section class="sec" id="day">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>День собаки</h2>
+        <p class="meta">девять шагов</p>
+      </div>
+      <p class="seq-lead">Время забора и доставки согласуем с вами. Сам день идёт одной и той же последовательностью.</p>
+      <ol class="seq">
+        <li><span class="seq-n">01</span><span class="seq-t">Забор из дома</span><span class="seq-d">Собаку забирают из дома.</span></li>
+        <li><span class="seq-n">02</span><span class="seq-t">Мягкий старт в группе</span><span class="seq-d">Вход без спешки: обнюхаться, выбрать место, понять, кто здесь кто.</span></li>
+        <li><span class="seq-n">03</span><span class="seq-t">Первая прогулка</span><span class="seq-d">Утро в движении.</span></li>
+        <li><span class="seq-n">04</span><span class="seq-t">Обед</span><span class="seq-d">Питание по аллерго-карте.</span></li>
+        <li><span class="seq-n">05</span><span class="seq-t">Тишина и сон</span><span class="seq-d">Пауза без игр и занятий.</span></li>
+        <li><span class="seq-n">06</span><span class="seq-t">Вторая прогулка и занятия</span><span class="seq-d">Движение и короткие занятия в группе.</span></li>
+        <li><span class="seq-n">07</span><span class="seq-t">Наблюдения</span><span class="seq-d">Что заметили за день — в личную карту собаки.</span></li>
+        <li><span class="seq-n">08</span><span class="seq-t">Третья прогулка</span><span class="seq-d">Перед дорогой домой.</span></li>
+        <li><span class="seq-n">09</span><span class="seq-t">Доставка домой</span><span class="seq-d">Возвращаем собаку домой, время согласуем с вами.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ ПИТАНИЕ И ЗДОРОВЬЕ ============ -->
+  <section class="sec" id="food">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Питание и здоровье</h2>
+        <p class="meta">входит в сезон</p>
+      </div>
+      <div class="row two">
+        <div>
+          <span class="lbl">питание</span>
+          <h3>Обед по аллерго-карте</h3>
+          <p>В карте — что собака ест дома и что ей нельзя. Обед в саду идёт по ней, а не по общему меню.</p>
+        </div>
+        <div>
+          <span class="lbl">здоровье</span>
+          <h3>Плановый профилактический чекап</h3>
+          <p>Осмотр входит в сезон. Если по здоровью что-то меняется, дни сезона переносятся — это в правилах ниже.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ЛИЧНАЯ КАРТА ============ -->
+  <section class="sec" id="card">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Личная карта</h2>
+        <p class="meta">образец бланка</p>
+      </div>
+      <div class="row card-grid">
+        <div class="card-copy">
+          <p>Одна карта на весь сезон: группа и дни, питание, то, что заметили за день.</p>
+          <p>Так видно, что меняется от недели к неделе, — по записям, а не по памяти.</p>
+        </div>
+
+        <div class="card-spec">
+          <span class="lbl">личная карта собаки</span>
+          <div class="field">
+            <span>собака</span>
+            <i></i>
+          </div>
+          <div class="field">
+            <span>группа и дни</span>
+            <i></i>
+          </div>
+          <div class="field">
+            <span>питание</span>
+            <i></i>
+          </div>
+          <div class="field field--tall">
+            <span>что заметили</span>
+            <i></i>
+          </div>
+          <p class="card-foot">Образец бланка, поля не заполнены.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ПРАВИЛА ============ -->
+  <section class="sec" id="rules">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Правила сезона</h2>
+        <p class="meta">шесть пунктов</p>
+      </div>
+      <div class="rules">
+        <div class="rule">
+          <span class="rule-n">01</span>
+          <div class="rule-b">
+            <h3>Оплата до первого дня</h3>
+            <p>Закрепляет место и дни в группе.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <span class="rule-n">02</span>
+          <div class="rule-b">
+            <h3>Два переноса за сезон</h3>
+            <p>При предупреждении не позднее чем за 12 часов. Сверх лимита дни не компенсируются.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <span class="rule-n">03</span>
+          <div class="rule-b">
+            <h3>Болезнь собаки</h3>
+            <p>С подтверждением ветеринара пропущенные дни переносятся на следующий сезон.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <span class="rule-n">04</span>
+          <div class="rule-b">
+            <h3>Карантин или инфекция</h3>
+            <p>Сад приостанавливает работу, дни компенсируются всем затронутым собакам.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <span class="rule-n">05</span>
+          <div class="rule-b">
+            <h3>Формат не подошёл</h3>
+            <p>Возврат за неиспользованные недели.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <span class="rule-n">06</span>
+          <div class="rule-b">
+            <h3>Следующий сезон</h3>
+            <p>Без фиксированной даты. Собаки из прошлого сезона сохраняют приоритет.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ СТОИМОСТЬ ============ -->
+  <section class="price" id="price">
+    <div class="wrap">
+      <div class="row price-grid">
+        <div class="price-main">
+          <p class="lbl">стоимость сезона</p>
+          <p class="price-num">20 000 ₽</p>
+          <p class="price-sub">Четыре недели, двенадцать посещений, всё включено.</p>
+        </div>
+        <div class="price-list">
+          <ul>
+            <li><span class="mono">01</span>Трансфер из дома и обратно</li>
+            <li><span class="mono">02</span>Три прогулки в день посещения</li>
+            <li><span class="mono">03</span>Питание по аллерго-карте</li>
+            <li><span class="mono">04</span>Место в постоянной группе</li>
+            <li><span class="mono">05</span>Личная карта собаки</li>
+            <li><span class="mono">06</span>Плановый профилактический чекап</li>
+            <li><span class="mono">07</span>Знакомство и бесплатные пробные дни</li>
+          </ul>
+        </div>
+      </div>
+      <div class="price-cta">
+        <a class="btn btn--light" href="https://t.me/lapy_na_divane" target="_blank" rel="noopener">Записаться на знакомство</a>
+        <p class="mono">Сезон продаётся целиком: цены за отдельный день нет.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ВОПРОСЫ ============ -->
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Вопросы</h2>
+        <p class="meta">семь вопросов</p>
+      </div>
+
+      <div class="faq">
+        <details class="q">
+          <summary><span>Можно ли приехать на один день?</span><span class="q-mark" aria-hidden="true"></span></summary>
+          <div class="q-a"><p>Нет. Сезон — это четыре недели и двенадцать посещений по закреплённым дням, 20 000 ₽ за сезон. Цены за отдельный день нет.</p></div>
+        </details>
+        <details class="q">
+          <summary><span>Что, если собака заболела?</span><span class="q-mark" aria-hidden="true"></span></summary>
+          <div class="q-a"><p>Пропущенные дни переносятся на следующий сезон, если есть подтверждение от ветеринара.</p></div>
+        </details>
+        <details class="q">
+          <summary><span>Как согласуется время забора?</span><span class="q-mark" aria-hidden="true"></span></summary>
+          <div class="q-a"><p>Индивидуально с каждым владельцем: забираем утром, привозим домой вечером, конкретные часы обсуждаем и держим.</p></div>
+        </details>
+        <details class="q">
+          <summary><span>Что будет, если формат не подошёл?</span><span class="q-mark" aria-hidden="true"></span></summary>
+          <div class="q-a"><p>Возвращаем стоимость неиспользованных недель.</p></div>
+        </details>
+        <details class="q">
+          <summary><span>Сколько собак в группе?</span><span class="q-mark" aria-hidden="true"></span></summary>
+          <div class="q-a"><p>Пять. Всего в саду десять постоянных мест: две группы по пять собак, группы идут разными днями.</p></div>
+        </details>
+        <details class="q">
+          <summary><span>Нужно ли знакомство, чтобы попасть в группу?</span><span class="q-mark" aria-hidden="true"></span></summary>
+          <div class="q-a"><p>Да. Сначала анкета, потом знакомство и бесплатные пробные дни, и только затем место в группе. Решение принимают до оплаты.</p></div>
+        </details>
+        <details class="q">
+          <summary><span>Что происходит при карантине?</span><span class="q-mark" aria-hidden="true"></span></summary>
+          <div class="q-a"><p>Сад приостанавливает работу, а дни компенсируются всем затронутым собакам.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ЗАПИСЬ ============ -->
+  <section class="sec" id="signup">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Как записаться</h2>
+        <p class="meta">четыре шага</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <p class="step-n">01</p>
+          <h3>Анкета</h3>
+          <p>Короткий рассказ о собаке: возраст, привычки, здоровье.</p>
+        </div>
+        <div class="step">
+          <p class="step-n">02</p>
+          <h3>Знакомство</h3>
+          <p>Смотрим, как собака входит в контакт и держится рядом с другими.</p>
+        </div>
+        <div class="step">
+          <p class="step-n">03</p>
+          <h3>Пробные дни</h3>
+          <p>Бесплатные дни в группе — до решения и до оплаты.</p>
+        </div>
+        <div class="step">
+          <p class="step-n">04</p>
+          <h3>Место в группе</h3>
+          <p>Оплата до первого дня сезона закрепляет место и дни.</p>
+        </div>
+      </div>
+
+      <div class="sign-cta">
+        <a class="btn" href="https://t.me/lapy_na_divane" target="_blank" rel="noopener">Записаться на знакомство</a>
+        <a class="sign-mail" href="mailto:lapynadivane@yandex.ru">lapynadivane@yandex.ru</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="row foot-grid">
+      <div class="foot-brand">
+        <span class="brand">Лапы на диване</span>
+        <p>дневной сад для собак, Екатеринбург</p>
+      </div>
+      <div class="foot-contacts">
+        <a href="https://t.me/lapy_na_divane" target="_blank" rel="noopener">@lapy_na_divane</a>
+        <a href="mailto:lapynadivane@yandex.ru">lapynadivane@yandex.ru</a>
+      </div>
+      <div class="foot-note">
+        <p>Сезон — 4 недели и 12 посещений по закреплённым дням. 20 000 ₽, всё включено.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

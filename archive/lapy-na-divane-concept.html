@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лапы на диване — сводная концепция</title>
+<meta name="description" content="Сводный документ концепции: детский сад для собак в Екатеринбурге. Продукт, модель, экономика, правила сезона, тексты, лендинг, SEO, бот, риски и план запуска.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --field:#dfe7d7;
+    --paper:#f7f6f1;
+    --paper-2:#efeee7;
+    --ink:#15160f;
+    --ink-2:#4b4d42;
+    --ink-3:#7c7e70;
+    --line:#d8d7cb;
+    --dark:#111310;
+    --dark-2:#1b1e19;
+    --dark-3:#262a23;
+    --lime:#c8f24d;
+    --lime-deep:#9dc32e;
+    --orange:#ff7a3d;
+    --radius:20px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--field);
+    color:var(--ink);
+    font-family:"Manrope","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,.num,.eyebrow,.stat b,.brandmark{
+    font-family:"Oswald","Arial Narrow","Segoe UI",system-ui,sans-serif;
+    font-weight:600;
+    letter-spacing:.01em;
+  }
+  a{color:inherit}
+  ::selection{background:var(--lime);color:#111}
+
+  /* ---------- shell ---------- */
+  .shell{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:22px 20px 60px;
+    display:grid;
+    grid-template-columns:250px minmax(0,1fr);
+    gap:22px;
+    align-items:start;
+  }
+
+  /* grid children must be allowed to shrink below their content width */
+  .shell > *{min-width:0}
+
+  /* ---------- sidebar ---------- */
+  .side{
+    position:sticky;
+    top:22px;
+    background:var(--dark);
+    border-radius:var(--radius);
+    padding:22px 18px;
+    color:#eceee5;
+    max-height:calc(100vh - 44px);
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    min-width:0;
+  }
+  .brandmark{
+    display:flex;align-items:center;gap:10px;
+    font-size:15px;letter-spacing:.12em;text-transform:uppercase;
+    line-height:1.15;
+  }
+  .paw{
+    width:30px;height:30px;flex:0 0 30px;border-radius:9px;
+    background:var(--lime);color:#111;
+    display:grid;place-items:center;font-size:15px;
+    font-family:inherit;
+  }
+  .side .sub{
+    font-size:12px;color:#9aa093;line-height:1.45;
+    margin:-6px 0 0;
+  }
+  .nav{
+    display:flex;flex-direction:column;gap:2px;
+    overflow-y:auto;
+    margin:0 -6px;
+    padding:0 6px;
+    min-width:0;
+  }
+  .nav a{
+    text-decoration:none;
+    color:#b9bfb1;
+    font-size:13px;
+    line-height:1.3;
+    padding:7px 10px;
+    border-radius:9px;
+    display:flex;gap:8px;align-items:baseline;
+    transition:background .15s ease,color .15s ease;
+  }
+  .nav a span{font-size:11px;color:#6f7568;min-width:14px;font-variant-numeric:tabular-nums}
+  .nav a:hover{background:var(--dark-3);color:#fff}
+  .nav a.active{background:var(--lime);color:#14160f;font-weight:700}
+  .nav a.active span{color:#4d5a1f}
+  .side-foot{
+    border-top:1px solid #2c3029;
+    padding-top:12px;
+    font-size:11px;color:#7d8377;line-height:1.5;
+  }
+
+  /* ---------- paper ---------- */
+  .paper{
+    background:var(--paper);
+    border-radius:28px;
+    padding:0 0 8px;
+    overflow:hidden;
+    box-shadow:0 1px 0 rgba(0,0,0,.04), 0 24px 60px -40px rgba(20,25,15,.5);
+  }
+  .progress{height:3px;background:var(--paper-2)}
+  .progress i{display:block;height:100%;width:0;background:var(--lime-deep)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:44px 46px 36px;
+    background:
+      radial-gradient(1000px 400px at 110% -20%, rgba(200,242,77,.35), transparent 70%),
+      var(--paper);
+  }
+  .eyebrow{
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ink-3);margin:0 0 14px;
+  }
+  .hero h1{
+    margin:0;
+    font-size:clamp(38px,6vw,66px);
+    line-height:.94;
+    letter-spacing:-.01em;
+    text-transform:uppercase;
+  }
+  .hero h1 em{font-style:normal;color:var(--lime-deep)}  .lede{
+    margin:20px 0 0;
+    font-size:18px;line-height:1.55;
+    max-width:62ch;
+    color:var(--ink-2);
+  }
+  .meta{
+    display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;
+  }
+  .chip{
+    font-size:12px;line-height:1;
+    padding:8px 12px;border-radius:999px;
+    background:var(--paper-2);color:var(--ink-2);
+    white-space:nowrap;
+  }
+  .chip.dark{background:var(--dark);color:#e9ece1}
+
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:10px;
+    margin:30px 0 0;
+  }
+  .stat{
+    background:#fff;
+    border-radius:14px;
+    padding:16px 14px;
+  }
+  .stat b{
+    display:block;
+    font-size:27px;line-height:1;
+    letter-spacing:-.01em;
+    font-weight:700;
+  }
+  .stat span{display:block;font-size:12px;color:var(--ink-3);margin-top:6px;line-height:1.35}
+
+  /* ---------- content ---------- */
+  main{padding:8px 46px 46px}
+  section{padding:38px 0 0;scroll-margin-top:20px}
+  section + section{border-top:1px solid var(--line);margin-top:34px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+  .sec-num{
+    font-family:"Oswald",sans-serif;font-size:12px;font-weight:600;
+    letter-spacing:.14em;color:var(--ink-3);
+    padding-top:3px;
+  }
+  h2{
+    margin:0;
+    font-size:clamp(24px,3.2vw,33px);
+    line-height:1.06;
+    text-transform:uppercase;
+    letter-spacing:.005em;
+  }
+  h3{
+    font-size:17px;margin:26px 0 8px;line-height:1.2;
+    text-transform:uppercase;letter-spacing:.05em;
+  }
+  h4{font-size:14px;margin:18px 0 6px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+  p{margin:10px 0}
+  .lead-in{font-size:17px;color:var(--ink-2);max-width:70ch;margin:14px 0 0}
+  ul,ol{margin:10px 0;padding-left:22px}
+  li{margin:5px 0}
+  li::marker{color:var(--lime-deep);font-weight:700}
+  strong{font-weight:700}
+  small{font-size:13px;color:var(--ink-3)}
+  .muted{color:var(--ink-2)}
+
+  /* badges */
+  .tag{
+    display:inline-block;
+    font-family:"Manrope",sans-serif;
+    font-style:normal;
+    font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    padding:3px 7px;border-radius:5px;
+    vertical-align:2px;
+  }
+  .tag.fix{background:#e3e8d5;color:#4d5f1c}
+  .tag.new{background:#ffe3d5;color:#a13f13}
+  .tag.dec{background:#e6e4dc;color:#5c5e50}
+
+  /* cards */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .card{
+    background:#fff;
+    border-radius:16px;
+    padding:20px 20px 18px;
+  }
+  .card.dark{background:var(--dark);color:#e8ebe0}
+  .card.dark h3{color:var(--lime)}
+  .card h3{margin-top:0}
+  .card ul{padding-left:18px;margin-bottom:0}
+  .card.dark li::marker{color:var(--lime)}
+  .card.lime{background:var(--lime);color:#14160f}
+  .card.lime li::marker{color:#14160f}
+
+  /* tables */
+  .tablewrap{overflow-x:auto;margin:16px 0 6px;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:15px;min-width:420px}
+  caption{caption-side:bottom;text-align:left;font-size:12px;color:var(--ink-3);padding-top:8px}
+  th{
+    text-align:left;
+    font-family:"Manrope",sans-serif;
+    font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--ink-3);
+    padding:0 16px 8px;
+    border-bottom:1px solid var(--line);
+    vertical-align:bottom;
+  }
+  td{
+    padding:11px 16px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+    line-height:1.45;
+  }
+  th:first-child,td:first-child{padding-left:0}
+  th:last-child,td:last-child{padding-right:0}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .t-total td{font-weight:800;background:#eef0e2}
+  .t-total td:first-child{border-radius:8px 0 0 8px}
+  .t-total td:last-child{border-radius:0 8px 8px 0}
+
+  /* timeline */
+  .tl{margin:18px 0 0;padding:0;list-style:none;counter-reset:step}
+  .tl li{
+    position:relative;
+    padding:0 0 18px 74px;
+    margin:0;
+    counter-increment:step;
+  }
+  .tl li::before{
+    content:counter(step,decimal-leading-zero);
+    position:absolute;left:0;top:0;
+    font-family:"Oswald",sans-serif;font-size:12px;font-weight:600;
+    color:#6b7160;
+    background:var(--paper-2);
+    border-radius:7px;
+    padding:3px 7px;
+    letter-spacing:.06em;
+  }
+  .tl li::after{
+    content:"";position:absolute;left:14px;top:26px;bottom:0;width:1px;background:var(--line);
+  }
+  .tl li:last-child::after{display:none}
+  .tl b{display:block;font-size:15px}
+  .tl span{font-size:14px;color:var(--ink-2)}
+
+  /* objections */
+  .obj{display:grid;gap:0;margin-top:14px}
+  .obj-row{
+    display:grid;
+    grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+    gap:18px;
+    padding:13px 0;
+    border-bottom:1px solid var(--line);
+    align-items:start;
+  }
+  .obj-row:last-child{border-bottom:none}
+  .obj-q{font-weight:700;font-size:15px}
+  .obj-a{font-size:15px;color:var(--ink-2)}
+  .obj-a em{font-style:normal;color:var(--ink)}
+
+  /* faq */
+  details{
+    background:#fff;border-radius:12px;
+    padding:0;margin:8px 0;
+    overflow:hidden;
+  }
+  details summary{
+    cursor:pointer;list-style:none;
+    padding:14px 18px;
+    font-weight:700;font-size:15px;
+    display:flex;justify-content:space-between;gap:14px;align-items:center;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{
+    content:"+";
+    font-family:"Oswald",sans-serif;font-size:20px;font-weight:600;
+    color:var(--lime-deep);line-height:1;
+  }
+  details[open] summary::after{content:"–"}
+  details .a{padding:0 18px 16px;font-size:15px;color:var(--ink-2);max-width:76ch}
+
+  /* callouts */
+  .note{
+    background:#eef0e2;
+    border-radius:14px;
+    padding:16px 18px;
+    margin:16px 0;
+    font-size:15px;
+  }
+  .note b{display:block;margin-bottom:4px}
+  .warn{
+    background:#ffe9dd;
+    border-radius:14px;
+    padding:16px 18px;
+    margin:16px 0;
+    font-size:15px;
+  }
+  .warn b{display:block;margin-bottom:4px;color:#a13f13}
+  .note.lime{background:var(--lime)}
+  .note.lime b{color:#2c3a00}
+
+  /* section list (landing structure) */
+  ol.numbered{
+    counter-reset:n;list-style:none;padding:0;margin:16px 0 0;
+  }
+  ol.numbered > li{
+    counter-increment:n;
+    display:grid;
+    grid-template-columns:40px minmax(0,1fr);
+    gap:12px;
+    padding:13px 0;
+    border-bottom:1px solid var(--line);
+    margin:0;
+  }
+  ol.numbered > li:last-child{border-bottom:none}
+  ol.numbered > li::before{
+    content:counter(n,decimal-leading-zero);
+    font-family:"Oswald",sans-serif;font-size:13px;color:var(--ink-3);
+    padding-top:3px;
+  }
+  ol.numbered b{display:block;font-size:15px}
+  ol.numbered span{font-size:14px;color:var(--ink-2)}
+
+  /* checklist plan */
+  .plan{display:grid;gap:10px;margin-top:16px}
+  .step{
+    display:grid;grid-template-columns:34px minmax(0,1fr);
+    gap:14px;
+    background:#fff;border-radius:14px;padding:16px 18px;
+  }
+  .step .n{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--dark);color:var(--lime);
+    display:grid;place-items:center;
+    font-family:"Oswald",sans-serif;font-size:15px;font-weight:600;
+  }
+  .step h4{margin:2px 0 4px}
+  .step p{margin:0;font-size:14px;color:var(--ink-2)}
+  .step ul{margin:6px 0 0;font-size:14px;color:var(--ink-2)}
+
+  /* legend */
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px;font-size:12px;color:var(--ink-3)}
+  .legend span{display:flex;align-items:center;gap:7px}
+
+  footer{
+    margin-top:40px;padding:22px 46px 30px;
+    border-top:1px solid var(--line);
+    font-size:12px;color:var(--ink-3);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .shell{grid-template-columns:minmax(0,1fr);gap:14px;padding:12px}
+    .brandmark{flex:0 0 auto}
+    .side{min-width:0;max-width:100%}
+    .nav{width:100%;max-width:100%;min-width:0}
+    .side{position:static;max-height:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;padding:14px}
+    .side .sub,.side-foot{display:none}
+    .nav{flex-direction:row;overflow-x:auto;gap:6px;margin:0;padding:0 0 2px;width:100%}
+    .nav a{white-space:nowrap;padding:6px 10px;font-size:12px}
+    .nav a span{display:none}
+    .hero{padding:28px 20px 26px}
+    main{padding:4px 20px 30px}
+    footer{padding:18px 20px 24px}
+    .grid2{grid-template-columns:1fr}
+    .obj-row{grid-template-columns:1fr;gap:4px}
+    .paper{border-radius:20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+  @media print{
+    body{background:#fff;font-size:11pt}
+    .side,.progress{display:none}
+    .shell{display:block;max-width:none;padding:0}
+    .paper{box-shadow:none;border-radius:0}
+    .hero,main{padding:0}
+    section{page-break-inside:auto;border-top:1px solid #ddd}
+    section+section{page-break-before:auto}
+    h2,h3{page-break-after:avoid}
+    table,details,.card,.step{page-break-inside:avoid}
+    details{background:#f4f4f0}
+    details:not([open]) .a{display:block}
+    details summary::after{display:none}
+    a{text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="side">
+    <div class="brandmark"><span class="paw">🐾</span><span>Лапы<br>на диване</span></div>
+    <p class="sub">Сводная концепция<br>рабочая версия документа</p>
+    <nav class="nav" id="nav">
+      <a href="#s01"><span>01</span>Резюме</a>
+      <a href="#s02"><span>02</span>Продукт</a>
+      <a href="#s03"><span>03</span>Модель работы</a>
+      <a href="#s04"><span>04</span>День собаки</a>
+      <a href="#s05"><span>05</span>Питание и здоровье</a>
+      <a href="#s06"><span>06</span>Цена и экономика</a>
+      <a href="#s07"><span>07</span>Правила сезона</a>
+      <a href="#s08"><span>08</span>Позиционирование</a>
+      <a href="#s09"><span>09</span>Тексты и возражения</a>
+      <a href="#s10"><span>10</span>Структура лендинга</a>
+      <a href="#s11"><span>11</span>SEO и техника</a>
+      <a href="#s12"><span>12</span>Telegram-бот</a>
+      <a href="#s13"><span>13</span>Риски</a>
+      <a href="#s14"><span>14</span>План запуска</a>
+    </nav>
+    <div class="side-foot">Собрано из ветки «Концепция детского сада»<br>24.10 — 17.11.2026</div>
+  </aside>
+
+  <div class="paper">
+    <div class="progress"><i id="bar"></i></div>
+
+    <header class="hero">
+      <p class="eyebrow">Рабочий документ · концепция сервиса</p>
+      <h1>Лапы<br>на диване</h1>
+      <p class="lede">Детский сад для собак в Екатеринбурге. Дневной уход, в котором собака получает полноценный день, а владелец — вечера, свободные от обязанностей.</p>
+      <div class="meta">
+        <span class="chip dark">Екатеринбург</span>
+        <span class="chip">2 группы по 5 собак</span>
+        <span class="chip">сезон 20 000 ₽</span>
+        <span class="chip">трансфер включён</span>
+        <span class="chip">версия документа: июнь 2026</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>5</b><span>собак одновременно</span></div>
+        <div class="stat"><b>10</b><span>постоянных мест, две группы</span></div>
+        <div class="stat"><b>12</b><span>посещений за сезон в 4 недели</span></div>
+        <div class="stat"><b>3</b><span>прогулки в день посещения</span></div>
+        <div class="stat"><b>20 000 ₽</b><span>цена сезона, всё включено</span></div>
+      </div>
+      <div class="legend">
+        <span><i class="tag fix">факт</i> зафиксировано в ветке</span>
+        <span><i class="tag new">предложение</i> добавлено при сборке, требует решения</span>
+        <span><i class="tag dec">решение</i> нужно выбрать вариант</span>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- 01 -->
+      <section id="s01">
+        <div class="sec-head"><span class="sec-num">01</span><h2>Резюме</h2></div>
+        <p class="lead-in">«Лапы на диване» — не передержка и не дрессировочная площадка. Это дневной сад: собаку забирают утром, весь день она проводит в маленькой постоянной группе под присмотром, вечером её привозят домой.</p>
+
+        <p>Продукт закрывает три реальные проблемы владельца: собака не проводит рабочий день одна, ей не приходится терпеть до вечера, а сам владелец перестаёт совмещать работу с логистикой — двумя поездками через город, закупкой корма и вечерней прогулкой через силу.</p>
+
+        <p>Ключевая идея, вокруг которой всё держится: <strong>продаётся не количество услуг, а качество собачьего дня и спокойствие владельца</strong>. Маленькая группа — это не «вместимость», а ограничение, которое делает заботу возможной.</p>
+
+        <div class="grid2">
+          <div class="card dark">
+            <h3>Что получает собака</h3>
+            <ul>
+              <li>День без длительного одиночества.</li>
+              <li>Общение и социализацию в контролируемой среде.</li>
+              <li>Три прогулки, новые запахи и впечатления.</li>
+              <li>Игры, внимание человека, нюхательные занятия.</li>
+              <li>Сон и отдых, когда устала, — без принуждения.</li>
+              <li>Подходящее питание и наблюдение за здоровьем.</li>
+            </ul>
+          </div>
+          <div class="card lime">
+            <h3>Что получает владелец</h3>
+            <ul>
+              <li>Утром собаку забрали, вечером вернули домой.</li>
+              <li>Не нужно возить корм и организовывать питание.</li>
+              <li>Не нужно переживать, что питомец весь день один.</li>
+              <li>Не нужно встраивать две поездки в рабочий график.</li>
+              <li>Больше сил на совместный вечер — любовь вместо обязанности.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note lime">
+          <b>Формула бренда</b>
+          Мы организуем день вашей собаки, чтобы ваши вечера оставались временем друг для друга.
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section id="s02">
+        <div class="sec-head"><span class="sec-num">02</span><h2>Продукт</h2></div>
+        <p class="lead-in">Один продукт — сезон. Всё остальное является его составом, а не отдельными услугами с отдельными ценами.</p>
+
+        <h3>Состав сезона <span class="tag fix">факт</span></h3>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>Что входит</th><th>Как это выглядит в жизни собаки</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Трансфер</strong></td><td>Утренний забор и вечерняя доставка домой — фиксированные окна и маршрут, а не поездка через весь город.</td></tr>
+              <tr><td><strong>Три прогулки</strong></td><td>Полноценные выходы в течение дня, последняя — перед возвращением домой.</td></tr>
+              <tr><td><strong>Питание</strong></td><td>Корм закупает клуб, с учётом индивидуальной аллерго-карты и ограничений.</td></tr>
+              <tr><td><strong>Маленькая группа</strong></td><td>До пяти собак одновременно, постоянный состав, подбор по совместимости.</td></tr>
+              <tr><td><strong>Индивидуальная забота</strong></td><td>Личная карта собаки: что любит, чего избегать, как отдыхает, как реагирует на других.</td></tr>
+              <tr><td><strong>Профилактический чекап</strong></td><td>Плановый осмотр и наблюдение за изменениями состояния и поведения.</td></tr>
+              <tr><td><strong>Отдых и восстановление</strong></td><td>Право спать и не участвовать в активности. Спокойная зона, где можно уединиться.</td></tr>
+              <tr><td><strong>Знакомство и адаптация</strong></td><td>Анкета, знакомство, бесплатные пробные дни, постепенное включение в группу.</td></tr>
+            </tbody>
+            <caption>Состав собран из ветки. Дополнительные активности — массаж, сенсорные занятия, «собачье кино» — остаются необязательной шелухой, а не ядром продукта.</caption>
+          </table>
+        </div>
+
+        <h3>Чего в продукте нет <span class="tag fix">факт</span></h3>
+        <ul>
+          <li><strong>Муштры.</strong> Никакой дрессировки «под кнопку» и обязательных занятий.</li>
+          <li><strong>Принудительной социализации.</strong> Не заставляем дружить и играть. Кому-то полезнее спокойно лежать рядом.</li>
+          <li><strong>Активности ради отчёта.</strong> Хороший день может включать несколько часов сна — и это нормально.</li>
+          <li><strong>Обещания, что вечерняя прогулка больше никогда не нужна.</strong> Дневные прогулки снимают большую часть нагрузки, но потребности конкретной собаки остаются.</li>
+        </ul>
+      </section>
+
+      <!-- 03 -->
+      <section id="s03">
+        <div class="sec-head"><span class="sec-num">03</span><h2>Модель работы</h2></div>
+        <p class="lead-in">Камерный формат с двумя постоянными группами: максимальная вместимость при минимальной операционной сложности.</p>
+
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>Параметр</th><th>Значение</th><th>Комментарий</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Группа А</td><td>понедельник · среда · пятница</td><td>Постоянный состав, знакомая среда</td></tr>
+              <tr><td>Группа Б</td><td>вторник · четверг · суббота</td><td>Своя устойчивая стая, свой распорядок</td></tr>
+              <tr><td>Собак одновременно</td><td>5</td><td>Ограничение ради внимания, а не цель загрузки</td></tr>
+              <tr><td>Постоянных мест</td><td>10</td><td>По пять в каждой группе</td></tr>
+              <tr><td>Сезон</td><td>4 недели, 12 посещений</td><td>Следующий стартует, когда набирается группа</td></tr>
+              <tr><td>Помещение</td><td>своя квартира 45–50 м²</td><td><span class="tag dec">решение</span> площадь на сайте не публиковать — может измениться</td></tr>
+              <tr><td>Команда</td><td>владелец + водитель на фиксированной ставке</td><td>Аренды и зарплат сотрудников нет</td></tr>
+              <tr><td>Транспорт</td><td>фиксированные маршруты и окна забора</td><td>Дальние адреса — отдельно или отказ</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Почему пять собак — это преимущество</h3>
+        <p>Пять — это не «мы берём мало, потому что не умеем больше». Это предел, при котором владелец сада действительно видит каждую собаку: замечает настроение, аппетит, усталость, изменение поведения. В группе из пятнадцати собак индивидуальное внимание превращается в красивую фразу, которая зависит от настроения сотрудника.</p>
+        <p>Формулировка для коммуникации: <strong>«Пять собак — максимум. Не потому что больше не помещается, а потому что дальше заканчивается внимание»</strong>. <span class="tag new">предложение</span></p>
+
+        <h3>Пространство</h3>
+        <p>Дорогой интерьер не нужен. Нужны функциональность, чистота и возможность уединиться:</p>
+        <ul>
+          <li>нескользкий влагостойкий пол, который легко мыть и дезинфицировать;</li>
+          <li>зоны: общение, сон, кормление, хранение, уборка;</li>
+          <li>возможность разделить собак, если кому-то нужен покой;</li>
+          <li>вентиляция и акустика — запахи, влажность и лай в квартире становятся проблемой быстро;</li>
+          <li>безопасные материалы: никаких доступных проводов, острых углов, токсичных покрытий.</li>
+        </ul>
+      </section>
+
+      <!-- 04 -->
+      <section id="s04">
+        <div class="sec-head"><span class="sec-num">04</span><h2>День собаки</h2></div>
+        <p class="lead-in">Распорядок должен читаться как система, а не как список развлечений. Тайминг ниже — рабочая сетка. <span class="tag new">предложение</span></p>
+
+        <ol class="tl">
+          <li><b>08:00–09:30 · Забор из дома</b><span>Водитель собирает собак по маршруту. Владельцу не нужно ничего перестраивать в утре.</span></li>
+          <li><b>09:30 · Приезд и мягкий старт</b><span>Обнюхивание, вода, проверка состояния. Собака входит в группу в своём темпе, без «вываливания» в общую игру.</span></li>
+          <li><b>10:30 · Прогулка первая</b><span>Спокойный выход, много запахов. Задача — исследование, а не норматив по шагам.</span></li>
+          <li><b>12:00 · Питание</b><span>Порции по карте собаки, аллергии учтены. Миски разведены, никто не ест в напряжении.</span></li>
+          <li><b>13:00 · Отдых</b><span>Свет тише, движение меньше. Сон — полноценная часть дня, а не пауза между активностями.</span></li>
+          <li><b>13:30 · Личное внимание</b><span>Своё время с человеком у каждой собаки: игра, спокойный контакт, расчёсывание, нюхательная работа или просто быть рядом. Не по таймеру и не по норме минут — по тому, что этой собаке нужно сегодня.</span></li>
+          <li><b>15:00 · Прогулка вторая и занятия</b><span>Игры, нюхательные и сенсорные упражнения — по желанию собаки, не по расписанию ради отчёта.</span></li>
+          <li><b>17:00 · Спокойный блок и наблюдения</b><span>Контакт с человеком, проверка состояния, заметки в личную карту: как ел, как играл, с кем сошёлся, что изменилось в поведении.</span></li>
+          <li><b>18:30 · Прогулка третья</b><span>Последняя — перед возвращением домой. Собака приезжает уставшей и довольной, а не «ещё гулять».</span></li>
+          <li><b>19:30–21:00 · Доставка домой</b><span>Вечер владельца начинается не с обязанности, а со встречи.</span></li>
+        </ol>
+
+        <div class="note">
+          <b>Личное внимание — не пункт расписания, а режим работы</b>
+          Пять собак — это и есть то условие, при котором у человека физически есть время на каждую: подойти, заметить, побыть рядом. Формулировка для текстов: <strong>«Мы видим каждую собаку — не по очереди и не по таймеру»</strong>. <span class="tag new">предложение</span>
+        </div>
+
+        <div class="note">
+          <b>Важно для текстов</b>
+          Не обещаем «весь день расписан по минутам». Обещаем, что у собаки есть движение, еда, сон, общение и человек, который замечает, если что-то не так.
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section id="s05">
+        <div class="sec-head"><span class="sec-num">05</span><h2>Питание и здоровье</h2></div>
+
+        <div class="grid2">
+          <div class="card">
+            <h3>Питание</h3>
+            <p>Корм закупает клуб. Владельцу не нужно помнить о закупке и передаче еды — это часть снятой с него нагрузки.</p>
+            <ul>
+              <li>индивидуальная аллерго-карта на каждую собаку;</li>
+              <li>порции и режим по согласованию с владельцем;</li>
+              <li>особые ограничения учитываются, при необходимости закупается отдельный корм;</li>
+              <li>никаких незапланированных угощений — в том числе от других владельцев.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Здоровье</h3>
+            <p>Плановый профилактический чекап и постоянное наблюдение.</p>
+            <ul>
+              <li>осмотр и базовые анализы — ориентир 500–1 000 ₽ на собаку;</li>
+              <li>задача — замечать изменения, а не ждать, пока проблема станет очевидной;</li>
+              <li>партнёрство с клиникой, а не собственный медицинский штат;</li>
+              <li>согласие на экстренную ветеринарную помощь фиксируется в договоре.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Карта собаки <span class="tag fix">факт</span></h3>
+        <p>Вместо гарантированных «30 минут индивидуального внимания в день» — живой профиль, который доказывает, что собаку действительно увидели.</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Блок карты</th><th>Что фиксируем</th></tr></thead>
+            <tbody>
+              <tr><td>Что любит</td><td>Нюхательные прогулки, спокойный контакт с человеком, игры с двумя знакомыми собаками.</td></tr>
+              <tr><td>Что важно учитывать</td><td>После активной прогулки отдыхает отдельно; не любит, когда подходят во время сна.</td></tr>
+              <tr><td>Наблюдения</td><td>Быстрее расслабился после приезда; дольше исследовал запахи; хорошо отдыхал рядом.</td></tr>
+              <tr><td>Питание и аллергии</td><td>Корм, порции, ограничения, что нельзя категорически.</td></tr>
+              <tr><td>Цели заботы</td><td>Спокойная адаптация, комфортный отдых, позитивные контакты без принуждения.</td></tr>
+            </tbody>
+            <caption>Владельцу можно давать доступ к коротким заметкам и фотографиям — не ради контента, а ради прозрачности и доверия.</caption>
+          </table>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section id="s06">
+        <div class="sec-head"><span class="sec-num">06</span><h2>Цена и экономика</h2></div>
+        <p class="lead-in">Цена прошла три версии. Финальная — сезон. Ниже честно показано, что она означает на самом деле.</p>
+
+        <h3>Как менялась цена</h3>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>Модель</th><th class="num">Выручка в день</th><th class="num">В месяц</th><th class="num">Год</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>2 500 ₽ за день</strong><br><small>10 собак, 6 дней в неделю</small></td><td class="num">25 000 ₽</td><td class="num">300 000 ₽<br><small>за 4 недели</small></td><td class="num">—</td></tr>
+              <tr><td><strong>2 000 ₽ за день</strong><br><small>30 посещений в неделю</small></td><td class="num">10 000 ₽</td><td class="num">≈260 000 ₽<br><small>за 4,33 недели</small></td><td class="num">≈3,12 млн ₽</td></tr>
+              <tr class="t-total"><td><strong>20 000 ₽ за сезон</strong><br><small>4 недели, 12 посещений</small></td><td class="num">—</td><td class="num">200 000 ₽<br><small>10 мест × сезон</small></td><td class="num">до ≈2,4 млн ₽<br><small>если сезоны идут подряд</small></td></tr>
+            </tbody>
+            <caption>Выручка до расходов, налогов, отпусков и пропусков. Год считается при условии, что новый сезон стартует сразу, как только набрана группа; простой между наборами уменьшает годовую цифру.</caption>
+          </table>
+        </div>
+
+        <div class="warn">
+          <b>Сезон — это скидка за предоплату, а не повышение цены</b>
+          20 000 ₽ ÷ 12 посещений = <strong>1 667 ₽ за день</strong>. Это ниже прежних 2 000 ₽ и ниже 2 500 ₽ из первой версии. Выручка при полной загрузке падает с ~240–260 тыс. до 200 тыс. ₽ в месяц. Что покупается взамен: предоплата, предсказуемая загрузка, постоянный состав групп и понятные периоды набора. Это осознанный обмен — его надо держать в голове при планировании.
+        </div>
+
+        <h3>Почему это не «дорого за передержку»</h3>
+        <p>Главное возражение по ветке звучало так: «непонятно, почему вы столько просите, — вы же наоборот много собак за раз берёте». Ответ лежит не в словах, а в арифметике рынка Екатеринбурга.</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Сравнение</th><th class="num">За день</th><th class="num">12 посещений</th><th>Комментарий</th></tr></thead>
+            <tbody>
+              <tr><td>Базовый дневной сад</td><td class="num">1 200 ₽</td><td class="num">14 400 ₽</td><td>Поток, большие группы</td></tr>
+              <tr><td>Отдельные предложения</td><td class="num">1 500–2 000 ₽</td><td class="num">18 000–24 000 ₽</td><td>Средний сегмент</td></tr>
+              <tr class="t-total"><td><strong>«Лапы на диване»</strong></td><td class="num">1 667 ₽</td><td class="num">20 000 ₽</td><td>Маленькая группа, трансфер, питание, чекап</td></tr>
+              <tr><td>Полный день, премиум</td><td class="num">3 000 ₽</td><td class="num">36 000 ₽</td><td>Верхний сегмент рынка</td></tr>
+            </tbody>
+            <caption>Ориентиры по рынку Екатеринбурга из ветки: dino-dog.ru, profi.ru, grooming.vet.city. Цифры нужно перепроверить перед публикацией.</caption>
+          </table>
+        </div>
+        <p><strong>Вывод для коммуникации:</strong> цена не «за день», а «за месяц, в который входит всё». За месяц это дешевле среднего по рынку при более плотном дне — потому что мест всего десять и каждое место закреплено. <span class="tag new">предложение</span></p>
+
+        <h3>Что остаётся после расходов</h3>
+        <p>Базовый расчёт от выручки 200 000 ₽ за сезон при полной загрузке. Водитель — единственная подтверждённая постоянная статья.</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Расход на водителя</th><th class="num">Остаётся до прочего</th><th>Что ещё предстоит вычесть</th></tr></thead>
+            <tbody>
+              <tr><td>30 000 ₽</td><td class="num">170 000 ₽</td><td rowspan="4">корм, ветеринария и чекапы, расходники и уборка, налоги, резерв, собственный труд</td></tr>
+              <tr><td>40 000 ₽</td><td class="num">160 000 ₽</td></tr>
+              <tr><td>50 000 ₽</td><td class="num">150 000 ₽</td></tr>
+              <tr><td>60 000 ₽</td><td class="num">140 000 ₽</td></tr>
+            </tbody>
+            <caption>Ставки водителя — сценарии для проверки модели, а не подтверждённые тарифы. Разброс взят из ветки.</caption>
+          </table>
+        </div>
+
+        <div class="note">
+          <b>Четыре цифры, которые нужно посчитать до запуска <span class="tag new">предложение</span></b>
+          <ol>
+            <li>Стоимость двух ежедневных маршрутов: километры, часы, топливо, амортизация.</li>
+            <li>Корм на десять собак в месяц по факту, а не по ощущению.</li>
+            <li>Налоговый режим и реальная ставка.</li>
+            <li>Стоимость собственного часа: сколько часов в день уходит на уход, уборку, готовку и переписку.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 07 -->
+      <section id="s07">
+        <div class="sec-head"><span class="sec-num">07</span><h2>Правила сезона</h2></div>
+        <p class="lead-in">Этого блока в ветке не было, и это самая опасная дыра: предоплата 20 000 ₽ без правил возврата — готовый конфликт на первом же пропуске. Ниже рабочий черновик. <span class="tag new">предложение</span></p>
+
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Ситуация</th><th>Правило</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Длительность сезона</strong></td><td>4 недели, 12 посещений по закреплённому графику.</td></tr>
+              <tr><td><strong>Начало следующего сезона</strong></td><td>Фиксированной паузы нет: новый сезон стартует, когда набирается группа. Собаки из прошлого сезона сохраняют приоритет на свои места.</td></tr>
+              <tr><td><strong>Оплата</strong></td><td>100 % до первого дня сезона. Оплата закрепляет место и график за собакой.</td></tr>
+              <tr><td><strong>Пропуск по инициативе владельца</strong></td><td>2 переноса за сезон при предупреждении не позднее чем за 12 часов. Сверх лимита дни не компенсируются.</td></tr>
+              <tr><td><strong>Болезнь собаки</strong></td><td>При подтверждении ветеринаром пропущенные дни переносятся на следующий сезон без потери.</td></tr>
+              <tr><td><strong>Карантин или инфекция в группе</strong></td><td>Сад приостанавливает работу, дни компенсируются всем затронутым собакам.</td></tr>
+              <tr><td><strong>Отказ по инициативе сада</strong></td><td>Если формат не подошёл собаке — возврат за неиспользованные недели целиком.</td></tr>
+              <tr><td><strong>Допуск в группу</strong></td><td>Действующая вакцинация, обработка от паразитов, анкета, знакомство, пробные дни.</td></tr>
+              <tr><td><strong>Замена дней между группами</strong></td><td>По согласованию и при наличии места. Приоритет у собак своей группы.</td></tr>
+              <tr><td><strong>Продление места</strong></td><td>Собака из текущего сезона имеет приоритет на своё место в следующем при оплате до окончания сезона.</td></tr>
+            </tbody>
+            <caption>Каждое правило нужно один раз проговорить с юристом и один раз — простым языком в FAQ на сайте. Формулировки выше — рабочие, не юридические.</caption>
+          </table>
+        </div>
+      </section>
+
+      <!-- 08 -->
+      <section id="s08">
+        <div class="sec-head"><span class="sec-num">08</span><h2>Позиционирование и тон</h2></div>
+
+        <div class="grid2">
+          <div class="card">
+            <h3>Как говорим</h3>
+            <ul>
+              <li>Просто, по-дружески, без пафоса и восклицательных знаков.</li>
+              <li>«Да, мы детский сад. Вот наша цена. Всё в порядке».</li>
+              <li>Через конкретику: что произойдёт с собакой в 10:30.</li>
+              <li>Через снятую нагрузку владельца: «вам не нужно…», «вам остаётся…».</li>
+              <li>Признаём ограничения: не всем собакам нужна стая.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Как не говорим</h3>
+            <ul>
+              <li>«Смотрите, какие мы молодцы», «купи-купи-купи», «успейте». </li>
+              <li>Сравнения с передержкой — её не упоминаем вообще.</li>
+              <li>Слова «абонемент», «почти месяц», «цена за день».</li>
+              <li>Гарантий социализации: «ваша собака обязательно найдёт друзей».</li>
+              <li>Площади помещения и публичного телефона на сайте.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Три опоры бренда <span class="tag fix">факт</span></h3>
+        <ol>
+          <li><strong>Physical wellness.</strong> Прогулки, туалет по потребности, питание, наблюдение за самочувствием.</li>
+          <li><strong>Emotional wellness.</strong> Отсутствие длительного одиночества, предсказуемость, внимание, качественный отдых.</li>
+          <li><strong>Social wellness.</strong> Безопасная стая, постепенная адаптация, устойчивые отношения без принуждения.</li>
+        </ol>
+
+        <div class="note">
+          <b>Главное обещание бренда</b>
+          «Место, где собаке хорошо быть собакой». Уточнение, которое точнее отражает суть: <strong>пока вы заняты, у них свой хороший день</strong>.
+        </div>
+      </section>
+
+      <!-- 09 -->
+      <section id="s09">
+        <div class="sec-head"><span class="sec-num">09</span><h2>Тексты и возражения</h2></div>
+
+        <h3>Первый экран <span class="tag fix">факт</span></h3>
+        <div class="card dark">
+          <p style="margin:0;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.16em;color:var(--lime);text-transform:uppercase">Лапы на диване</p>
+          <p style="margin:6px 0 0;font-family:'Oswald',sans-serif;font-size:clamp(24px,4vw,38px);line-height:1;text-transform:uppercase">Детский сад<br>для собак<br>в Екатеринбурге</p>
+          <p style="margin:14px 0 0;font-size:17px;color:#c9cec0;max-width:44ch">Пока вы заняты делами, у собаки — свой хороший день. Утром заберём, днём позаботимся, вечером привезём домой.</p>
+        </div>
+
+        <h3>Пять причин из ветки</h3>
+        <ol>
+          <li><strong>Заберём утром и привезём вечером.</strong> Вам не нужно перестраивать рабочий день вокруг собаки.</li>
+          <li><strong>Собака не проводит день одна.</strong> Ей не приходится терпеть и ждать вечера.</li>
+          <li><strong>Питание — тоже наша забота.</strong> Корм закупаем и учитываем аллергии; вам не нужно ничего покупать и передавать.</li>
+          <li><strong>Три прогулки в течение дня.</strong> Последняя — перед возвращением домой.</li>
+          <li><strong>Мы знаем не просто собаку, а именно вашу собаку.</strong> Личная карта, характер, привычки, наблюдения.</li>
+        </ol>
+
+        <h3>Возражения и ответы</h3>
+        <div class="obj">
+          <div class="obj-row"><div class="obj-q">«Моя собака необщительная»</div><div class="obj-a">Не ждём, что она будет играть со всеми. Адаптация постепенная, можно просто наблюдать со стороны. <em>Иногда лучший способ позаботиться — дать спокойно поспать.</em></div></div>
+          <div class="obj-row"><div class="obj-q">«У неё аллергия и особое питание»</div><div class="obj-a">Всё фиксируется в индивидуальной аллерго-карте. Никаких незапланированных угощений, порции и ограничения — по вашим правилам.</div></div>
+          <div class="obj-row"><div class="obj-q">«Нужно самому возить корм?»</div><div class="obj-a">Нет. Базовое питание клуб закупает сам. Если у собаки свой рацион — сохраняем привычный.</div></div>
+          <div class="obj-row"><div class="obj-q">«Собака устанет от общения»</div><div class="obj-a">Будет возможность отдохнуть отдельно. Не заставляем дружить, не принуждаем играть.</div></div>
+          <div class="obj-row"><div class="obj-q">«Не подружится с группой»</div><div class="obj-a">Сначала знакомство и бесплатные пробные дни. Если формат не подходит — скажем прямо и не будем настаивать.</div></div>
+          <div class="obj-row"><div class="obj-q">«Нужно самому привозить и забирать»</div><div class="obj-a">Нет. Трансфер входит в сезон: утренний забор и вечерняя доставка по маршруту.</div></div>
+          <div class="obj-row"><div class="obj-q">«А можно в любые дни?»</div><div class="obj-a">Две постоянные группы: пн/ср/пт и вт/чт/сб. Так у собаки стабильный круг и предсказуемый ритм. Замена — по согласованию.</div></div>
+          <div class="obj-row"><div class="obj-q">«Как я узнаю, что было за день?»</div><div class="obj-a">Наблюдения, важные моменты и обратная связь после дня. Не формальный отчёт «поел-погулял», а живая карта собаки.</div></div>
+          <div class="obj-row"><div class="obj-q">«Почему столько стоит, если собак пять?»</div><div class="obj-a">Потому что пять — это ограничение, а не загрузка. В цену входят трансфер, три прогулки, питание, чекап и человек, который видит каждую собаку. <em>За месяц это дешевле среднего по рынку.</em></div></div>
+          <div class="obj-row"><div class="obj-q">«А вечером гулять не надо?»</div><div class="obj-a">Три дневные прогулки снимают большую часть нагрузки, но потребности конкретной собаки остаются. Мы не обещаем, что сад отменяет вашу прогулку.</div></div>
+        </div>
+
+        <h3>FAQ <span class="tag dec">решение</span></h3>
+        <p class="muted">Восемь вопросов, которые должны стоять на сайте. Тексты раскрываются — это же поведение будет на лендинге.</p>
+        <details>
+          <summary>С какого возраста можно привести собаку?</summary>
+          <div class="a">После полного курса вакцинации и обработки от паразитов. Щенков и пожилых собак берём после отдельного разговора: им нужен свой режим, и мы должны понимать, сможем ли его обеспечить.</div>
+        </details>
+        <details>
+          <summary>Что будет в первый день?</summary>
+          <div class="a">Знакомство, а не сразу общая группа. Собака осваивается, мы смотрим на реакцию, поведение и способность успокаиваться. Пробные дни бесплатные — решение принимается по факту, а не по анкете.</div>
+        </details>
+        <details>
+          <summary>Вы берёте всех собак?</summary>
+          <div class="a">Нет. Отбор идёт в обе стороны: если группа собаке не подходит, мы откажем. Это не про капризы, а про то, что не всякой собаке нужна стая.</div>
+        </details>
+        <details>
+          <summary>Как проходит день?</summary>
+          <div class="a">Забор утром, приезд и мягкий старт, три прогулки, питание, отдых, занятия по желанию, вечерняя доставка домой. Сон — полноценная часть дня.</div>
+        </details>
+        <details>
+          <summary>Кто будет с собаками?</summary>
+          <div class="a">Владелец сада — постоянно. Транспорт — отдельный водитель на фиксированной ставке. Мы не строим работу на предположении, что один человек одновременно сделает всё.</div>
+        </details>
+        <details>
+          <summary>Что с питанием и аллергиями?</summary>
+          <div class="a">Корм закупаем сами, ограничения и аллергии фиксируем в карте собаки. При необходимости покупаем отдельный корм.</div>
+        </details>
+        <details>
+          <summary>Можно ли перенести или пропустить день?</summary>
+          <div class="a">Да, по правилам сезона: два переноса при предупреждении не позднее чем за 12 часов. Пропуски по болезни переносятся в следующий сезон.</div>
+        </details>
+        <details>
+          <summary>Что если собака заболеет в саду?</summary>
+          <div class="a">Связываемся с вами, при необходимости — с ветеринаром. Согласие на экстренную помощь фиксируется в договоре заранее.</div>
+        </details>
+      </section>
+
+      <!-- 10 -->
+      <section id="s10">
+        <div class="sec-head"><span class="sec-num">10</span><h2>Структура лендинга</h2></div>
+        <p class="lead-in">Одиннадцать блоков сверху вниз. Порядок выгод проверен в ветке: трансфер, одиночество, социализация, питание, прогулки, индивидуальная забота. Главная ошибка прошлых версий — растворяли это в «собаки знают друг друга» и декоративных карточках.</p>
+
+        <ol class="numbered">
+          <li><b>Первый экран</b><span>Название, «детский сад для собак в Екатеринбурге», оффер, цена сезона, одна кнопка связи. Без меню.</span></li>
+          <li><b>Что получает владелец</b><span>Свободное время, отсутствие логистики, спокойствие, вечер без второй смены.</span></li>
+          <li><b>Что получает собака</b><span>Компания, социализация, отсутствие одиночества, прогулки, отдых, внимание.</span></li>
+          <li><b>Трансфер</b><span>Отдельный сильный блок: утром забрали, вечером привезли.</span></li>
+          <li><b>Программа дня</b><span>Таймлайн с тремя прогулками, питанием, играми и сном.</span></li>
+          <li><b>Питание и здоровье</b><span>Корм за счёт клуба, аллерго-карта, чекап, наблюдение.</span></li>
+          <li><b>Индивидуальность</b><span>Личная карта собаки — то, что отличает сад от потока.</span></li>
+          <li><b>Почему пять собак</b><span>Ограничение ради внимания, отбор по совместимости, пробные дни.</span></li>
+          <li><b>Стоимость сезона</b><span>20 000 ₽, 4 недели, что включено, что дальше. Никакой цены дня.</span></li>
+          <li><b>FAQ</b><span>Восемь вопросов выше — закрывают последние сомнения.</span></li>
+          <li><b>Заявка</b><span>Кнопка связи в Telegram и короткая форма. Одно понятное действие.</span></li>
+        </ol>
+
+        <div class="warn">
+          <b>Нерешённый конфликт дизайна</b>
+          Референс — тёмный интерфейс с лаймовыми акцентами. Запрос — «кликабельный интерфейс как в OS или Google, убрать бордеры, не статья». Это плохо совместимо с длинной продающей страницей. Нужно выбрать один вектор до вёрстки: <strong>app-like дашборд</strong> с интерактивными модулями или <strong>длинный лендинг</strong> с редакционной типографикой. Шрифтовая пара уже проверена и нареканий не вызывала: <strong>Oswald</strong> для заголовков, <strong>Manrope</strong> для текста.
+        </div>
+      </section>
+
+      <!-- 11 -->
+      <section id="s11">
+        <div class="sec-head"><span class="sec-num">11</span><h2>SEO и техника</h2></div>
+
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Элемент</th><th>Значение</th></tr></thead>
+            <tbody>
+              <tr><td>Title</td><td>Детский сад для собак в Екатеринбурге — Лапы на диване</td></tr>
+              <tr><td>Description</td><td>Дневной сад для собак в Екатеринбурге: маленькие постоянные группы, три прогулки, питание, трансфер и забота. Сезон — 20 000 ₽.</td></tr>
+              <tr><td>H1</td><td>Детский сад для собак в Екатеринбурге (один на страницу)</td></tr>
+              <tr><td>Семантика</td><td>детский сад для собак, дневной уход за собакой, мини-группы, передержка на день (без переспама)</td></tr>
+              <tr><td>JSON-LD</td><td>Organization, WebSite, Service, Offer с ценой сезона. География — только «Екатеринбург», без выдуманного адреса.</td></tr>
+              <tr><td>Технически</td><td>canonical, Open Graph, sitemap, alt-тексты, WebP, lazy loading, семантический HTML, нативный FAQ, индексируемый текст без JS.</td></tr>
+              <tr><td>Мобильное</td><td>Проверка на 390 и 1199 px, без горизонтального скролла.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note">
+          <b>Честно о первом месте</b>
+          Вёрсткой первое место не гарантируется. Для борьбы нужны: домен, карточка Яндекс Бизнеса с фотографиями и отзывами, региональность в Яндекс Вебмастере, реальные фотографии пространства и собак, локальные упоминания и первые отзывы клиентов.
+        </div>
+      </section>
+
+      <!-- 12 -->
+      <section id="s12">
+        <div class="sec-head"><span class="sec-num">12</span><h2>Telegram-бот</h2></div>
+        <p class="lead-in">Точка входа вместо формы: короткая анкета по шагам, дружелюбный тон, заявка приходит администратору одним сообщением.</p>
+
+        <div class="card" style="margin-top:14px">
+          <p style="margin:0"><strong>Приветствие:</strong> «Привет! 🐾 Мы — „Лапы на диване“, детский сад для собак в Екатеринбурге. Поможем познакомиться и понять, подойдёт ли наш сад вашему хвостику. Анкета короткая — всего несколько вопросов. Начнём?»</p>
+        </div>
+
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th class="num">Шаг</th><th>Что спрашиваем</th><th>Зачем</th></tr></thead>
+            <tbody>
+              <tr><td class="num">1</td><td>Кличка, возраст, порода и размер</td><td>Базовая карточка собаки</td></tr>
+              <tr><td class="num">2</td><td>Как относится к другим собакам</td><td>Оценка совместимости с группой</td></tr>
+              <tr><td class="num">3</td><td>Аллергии, здоровье, питание, особенности поведения</td><td>Безопасность и аллерго-карта</td></tr>
+              <tr><td class="num">4</td><td>Выбор группы: пн/ср/пт или вт/чт/сб</td><td>Загрузка и расписание</td></tr>
+              <tr><td class="num">5</td><td>Телефон для связи</td><td>Выход на живой разговор</td></tr>
+            </tbody>
+            <caption>Финал: «Спасибо! 🐶 Анкета уже у нас. Мы посмотрим ответы и свяжемся с вами. До скорой встречи! 💚». Реализация — Python на стандартной библиотеке, без внешних зависимостей.</caption>
+          </table>
+        </div>
+
+        <div class="warn">
+          <b>Адрес @lapy-na-divane не существует</b>
+          В Telegram username допускает только латинские буквы, цифры и подчёркивания — дефисы запрещены. Кнопка «Связаться» на таком адресе ведёт в пустоту. Нужен реальный username вида <code>@lapy_na_divane</code> и проверенная ссылка <code>https://t.me/…</code> до публикации сайта.
+        </div>
+      </section>
+
+      <!-- 13 -->
+      <section id="s13">
+        <div class="sec-head"><span class="sec-num">13</span><h2>Риски и открытые вопросы</h2></div>
+
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Риск</th><th>В чём опасность</th><th>Что делать</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Квартира как помещение</strong></td><td>Коммерческое содержание чужих животных в жилом помещении. Соседи, лай, запахи, регулярная машина. Договор не отменяет ответственность за небрежность.</td><td>Проверить допустимость формата до вложений в ремонт и набора клиентов.</td></tr>
+              <tr><td><strong>Один человек на пять собак</strong></td><td>Три прогулки, кормление, уборка, наблюдение и переписка одновременно. Операционный потолок наступает быстро.</td><td>Считать часы, а не только деньги. Заранее решить, что делегируется водителю.</td></tr>
+              <tr><td><strong>Потолок выручки</strong></td><td>10 мест × 20 000 ₽ = 200 000 ₽ в сезон, и это при 100 % загрузке. Первый сезон полным не будет.</td><td>Планировать финансы от 60–70 % загрузки, а не от максимума.</td></tr>
+              <tr><td><strong>Правила сезона отсутствуют</strong></td><td>Предоплата без правил возврата — конфликт на первом пропуске.</td><td>Зафиксировать раздел «Правила сезона» и проговорить с юристом.</td></tr>
+              <tr><td><strong>Спрос не проверен</strong></td><td>Вся работа шла над текстами, ни одного живого клиента.</td><td>5–10 первых собак до крупных вложений.</td></tr>
+              <tr><td><strong>Фотографии</strong></td><td>Все кадры концептуальные, сгенерированные.</td><td>Снять реальные фото пространства, собак, прогулок и ухода.</td></tr>
+              <tr><td><strong>Позиционирование</strong></td><td>Последние версии скатывались в «дорогую передержку» и «знакомых собак».</td><td>Держать линию: качество дня и снятая нагрузка, доказательства — картой собаки и расписанием.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note">
+          <b>Что по-прежнему не решено</b>
+          Безопасная перевозка и страхование, экстренная ветеринарная помощь, требования к прививкам, точный порядок пропусков, налоговый режим, домен. Эти пробелы нельзя закрывать рекламным текстом — их нужно закрывать решениями.
+        </div>
+      </section>
+
+      <!-- 14 -->
+      <section id="s14">
+        <div class="sec-head"><span class="sec-num">14</span><h2>План запуска</h2></div>
+        <p class="lead-in">Порядок имеет значение: сначала то, что ломается в момент публикации и стоит ноль, потом то, что требует денег.</p>
+
+        <div class="plan">
+          <div class="step">
+            <div class="n">1</div>
+            <div>
+              <h4>Починить фундамент — эта неделя</h4>
+              <p>Без затрат, но без этого нельзя публиковаться.</p>
+              <ul>
+                <li>Реальный Telegram-username и проверенная ссылка.</li>
+                <li>Раздел «Правила сезона» в договор и в FAQ.</li>
+                <li>Выбрать вектор дизайна: дашборд или длинный лендинг.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="step">
+            <div class="n">2</div>
+            <div>
+              <h4>Собрать один экран, а не весь сайт</h4>
+              <p>Проверить визуальный вектор на первом экране с реальным фото и реальной ценой. Oswald + Manrope, лаймовый акцент, без бордеров.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="n">3</div>
+            <div>
+              <h4>Посчитать экономику по факту</h4>
+              <p>Маршрут водителя, корм, налоги, собственные часы. Получить честную цифру остатка вместо сценариев.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="n">4</div>
+            <div>
+              <h4>Проверить спрос на пяти собаках</h4>
+              <p>Одностраничник, бесплатный пробный день, 5–10 живых собак. Это единственный способ проверить цену 20 000 ₽ — текстом она не проверяется.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="n">5</div>
+            <div>
+              <h4>Только потом — инфраструктура</h4>
+              <p>Домен, Яндекс Бизнес, бот, аналитика, реальные фотографии. Не раньше, чем появятся первые клиенты и первая загрузка.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="note lime">
+          <b>Одна мысль на выходе</b>
+          Проект силён не списком услуг, а тем, что снимает с человека ежедневную нагрузку и при этом честно заботится о собаке. Всё остальное — упаковка. Если упаковка начнёт спорить с этой мыслью, права мысль.
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <span>«Лапы на диване» · сводная концепция · собрано из ветки «Концепция детского сада» (24.10 — 17.11.2026)</span>
+      <span>Блоки с пометкой «предложение» не были согласованы в переписке</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  var bar=document.getElementById('bar');
+
+  // scroll progress
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var p=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(bar) bar.style.width=Math.min(100,Math.max(0,p))+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  // scroll spy
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var id='#'+e.target.id;
+        links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')===id);});
+      });
+    },{rootMargin:'-15% 0px -70% 0px',threshold:0});
+    sections.forEach(function(s){io.observe(s);});
+  }
+
+  // keep active link visible in the sidebar
+  nav.addEventListener('click',function(e){
+    var a=e.target.closest('a'); if(!a) return;
+    links.forEach(function(l){l.classList.remove('active');});
+    a.classList.add('active');
+    setTimeout(function(){a.scrollIntoView({block:'nearest',inline:'nearest'});},60);
+  });
+})();
+</script>
+</body>
+</html>
