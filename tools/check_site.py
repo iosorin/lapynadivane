@@ -47,9 +47,11 @@ FORBIDDEN = [
     ("оправдание «не обещаем»", r"не\s+обещаем"),
     ("дисклеймер «не заменяет»", r"не\s+заменяет"),
     ("обещание результата", r"обязательно\s+найдёт|перестанет\s+бояться|гарантир"),
-    # Класс 2: сезон не измеряется счётчиком дней.
+    # Класс 2/20: сезон не измеряется счётчиком дней и недель.
     ("счётчик «12 дней»", r"\b12\s+дн"),
     ("числительное «двенадцат…»", r"двенадцат"),
+    ("недельная длительность «четыре недели»", r"четыре\s+недели"),
+    ("недельная длительность «4 недели»", r"\b4\s+недели"),
     # Класс 3: ежедневной карты и дневника в оффере нет.
     ("ежедневная карта «после каждого дня»", r"после\s+каждого\s+дня"),
     ("ежедневная карта «записи за день»", r"записи\s+за\s+день"),
@@ -288,10 +290,21 @@ def check_pass_season(pages):
     return problems
 
 
-def check_meta_days(pages):
-    """В title, description, og:* и JSON-LD нет счётчика дней (класс 2)."""
+def check_faq_eight(pages):
+    """Главная: ровно 8 вопросов FAQ (решение Лида 09.12.2026, v4)."""
     problems = []
-    patterns = (r"\b12\s+дн", r"двенадцат")
+    if "index.html" not in pages:
+        return problems
+    visible = visible_faq(strip_comments(read("index.html")))
+    if len(visible) != 8:
+        problems.append(f"index.html: в FAQ {len(visible)} вопросов (нужно 8)")
+    return problems
+
+
+def check_meta_days(pages):
+    """В title, description, og:* и JSON-LD нет счётчиков дней и недель (классы 2, 20)."""
+    problems = []
+    patterns = (r"\b12\s+дн", r"двенадцат", r"четыре\s+недели", r"\b4\s+недели")
     for page in pages:
         html = strip_comments(read(page))
         head = re.search(r"<head[^>]*>(.*?)</head>", html, re.S)
@@ -344,6 +357,7 @@ def run():
     wording_problems = check_wording(pages)
     pass_problems = check_pass_season(pages)
     meta_days_problems = check_meta_days(pages)
+    faq_problems = check_faq_eight(pages)
 
     checks = [
         ("Метаданные (title, description, canonical, og, lang)", meta_problems),
@@ -354,7 +368,8 @@ def run():
         ("Контент виден без JS", nojs_problems),
         ("Тон и запрещённые формулировки", wording_problems),
         ("Пасс сезона: без клеток и счёта дней", pass_problems),
-        ("Мета и JSON-LD: без счётчика дней", meta_days_problems),
+        ("Мета и JSON-LD: без счётчика дней и недель", meta_days_problems),
+        ("FAQ: ровно 8 пар", faq_problems),
     ]
 
     return {
