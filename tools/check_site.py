@@ -47,6 +47,24 @@ FORBIDDEN = [
     ("оправдание «не обещаем»", r"не\s+обещаем"),
     ("дисклеймер «не заменяет»", r"не\s+заменяет"),
     ("обещание результата", r"обязательно\s+найдёт|перестанет\s+бояться|гарантир"),
+    # Класс 2: сезон не измеряется счётчиком дней.
+    ("счётчик «12 дней»", r"\b12\s+дн"),
+    ("числительное «двенадцат…»", r"двенадцат"),
+    # Класс 3: ежедневной карты и дневника в оффере нет.
+    ("ежедневная карта «после каждого дня»", r"после\s+каждого\s+дня"),
+    ("ежедневная карта «записи за день»", r"записи\s+за\s+день"),
+    # Класс 4: возврата за неиспользованные недели в оффере нет.
+    ("обещание возврата", r"верн[её]м\s+деньги"),
+    # Класс 5: пробный день один.
+    ("два пробных дня", r"два\s+пробных"),
+    # Класс 7: постоянного присутствия и «тихого часа» не обещаем.
+    ("«весь день рядом»", r"весь\s+день\s+рядом"),
+    ("«второй рабочий …»", r"второй\s+рабочий"),
+    ("«тихий час»", r"тихий\s+час"),
+    # Класс 6: медицинское слово в чекапе.
+    ("профилактический чекап", r"профилактическ"),
+    # Класс 10: слово из запрещённого списка.
+    ("«присмотр»", r"присмотр"),
 ]
 
 TAG_RE = re.compile(r"<[^>]+>")
@@ -245,6 +263,57 @@ def check_wording(pages):
     return problems
 
 
+def check_pass_season(pages):
+    """#season: только сезонный пасс, без клеток-штампов и счёта дней.
+
+    Класс 2: пасс не считает дни. Проверяем и разметку клеток, и число
+    12/«двенадцат» внутри раздела — список должен ловить класс, а не строку.
+    """
+    problems = []
+    for page in pages:
+        html = strip_comments(read(page))
+        m = re.search(r'<section[^>]*id="season".*?</section>', html, re.S)
+        if not m:
+            continue
+        season = m.group(0)
+        stamps = len(re.findall(r'class="[^"]*\bstamp\b', season))
+        if stamps:
+            problems.append(f"{page}: в #season {stamps} клеток-штампов (счётчик дней)")
+        if re.search(r'class="[^"]*pass__grid', season):
+            problems.append(f"{page}: в #season сетка клеток .pass__grid")
+        if re.search(r"\b12\b|двенадцат", text_of(season), re.I):
+            problems.append(f"{page}: в #season число дней (12 / «двенадцат…»)")
+        if not re.search(r'class="[^"]*\bpass\b', season):
+            problems.append(f"{page}: в #season нет сезонного пасса")
+    return problems
+
+
+def check_meta_days(pages):
+    """В title, description, og:* и JSON-LD нет счётчика дней (класс 2)."""
+    problems = []
+    patterns = (r"\b12\s+дн", r"двенадцат")
+    for page in pages:
+        html = strip_comments(read(page))
+        head = re.search(r"<head[^>]*>(.*?)</head>", html, re.S)
+        scope = head.group(1) if head else html
+        chunks = [text_of(m.group(1)) for m in re.finditer(r"<title>(.*?)</title>", scope, re.S)]
+        chunks += [
+            unescape(m.group(1))
+            for m in re.finditer(r'<meta[^>]+content="([^"]*)"', scope)
+        ]
+        chunks += re.findall(
+            r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', scope, re.S
+        )
+        for chunk in chunks:
+            for pattern in patterns:
+                if re.search(pattern, chunk, re.I):
+                    problems.append(
+                        f"{page}: счётчик дней в meta/og/JSON-LD — шаблон {pattern}"
+                    )
+                    break
+    return problems
+
+
 def check_no_js(pages):
     """Контент не спрятан в JS: FAQ-ответы и тексты есть в разметке."""
     problems = []
@@ -273,6 +342,8 @@ def run():
     nojs_problems = check_no_js(pages)
     placeholders = check_placeholders(pages)
     wording_problems = check_wording(pages)
+    pass_problems = check_pass_season(pages)
+    meta_days_problems = check_meta_days(pages)
 
     checks = [
         ("Метаданные (title, description, canonical, og, lang)", meta_problems),
@@ -282,6 +353,8 @@ def run():
         ("CSS: только sans-serif", css_problems),
         ("Контент виден без JS", nojs_problems),
         ("Тон и запрещённые формулировки", wording_problems),
+        ("Пасс сезона: без клеток и счёта дней", pass_problems),
+        ("Мета и JSON-LD: без счётчика дней", meta_days_problems),
     ]
 
     return {
