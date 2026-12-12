@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /archive/
+Disallow: /bot/
+Disallow: /docs/
+Disallow: /offer/
+Disallow: /tools/
+
+# ЗАМЕНИТЬ ПЕРЕД ПУБЛИКАЦИЕЙ на реальный домен
+Sitemap: https://lapynadivane.ru/sitemap.xml

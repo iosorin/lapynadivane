@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Памятка-соглашение — «Лапы на диване»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 11mm 13mm;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #EEF1F8;
+    color: #12131A;
+    font-family: "Onest", system-ui, -apple-system, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.38;
+    -webkit-font-smoothing: antialiased;
+  }
+  .toolbar {
+    max-width: 210mm;
+    margin: 14px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 0 4px;
+    font-size: 13px;
+    color: #4A4B57;
+  }
+  .print-btn {
+    padding: 9px 18px;
+    border: 2.5px solid #12131A;
+    border-radius: 999px;
+    background: #FF5A3C;
+    color: #12131A;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #12131A;
+  }
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 12px auto 24px;
+    padding: 11mm 13mm;
+    background: #FFFFFF;
+    border: 2px solid #12131A;
+    box-shadow: 8px 8px 0 #12131A;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 7px;
+    border-bottom: 2px solid #12131A;
+  }
+  .head h1 {
+    margin: 0;
+    font-family: "Unbounded", system-ui, sans-serif;
+    font-size: 14.5pt;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+  }
+  .head__sub {
+    font-size: 8.8pt;
+    color: #4A4B57;
+    margin-top: 3px;
+  }
+  .head__meta {
+    text-align: right;
+    font-size: 8.6pt;
+    color: #4A4B57;
+    line-height: 1.35;
+  }
+  .head__meta b { color: #12131A; }
+
+  /* Карта собаки */
+  .card {
+    border: 1.8px solid #12131A;
+    border-radius: 10px;
+    padding: 8px 11px 9px;
+    background: #F7F9FC;
+  }
+  .card__title {
+    font-family: "Unbounded", system-ui, sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    margin: 0 0 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card__title span {
+    font-family: "Onest", sans-serif;
+    font-weight: 600;
+    font-size: 8.4pt;
+    color: #4A4B57;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 12px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .field--wide { grid-column: span 2; }
+  .field--full { grid-column: 1 / -1; }
+  .field label {
+    font-size: 7.6pt;
+    font-weight: 600;
+    color: #4A4B57;
+  }
+  .field .line {
+    height: 14px;
+    border-bottom: 1.2px dashed #4A4B57;
+    font-size: 8.6pt;
+    color: #12131A;
+  }
+  .checks {
+    display: flex;
+    gap: 14px;
+    font-size: 8.5pt;
+    padding-top: 2px;
+  }
+
+  /* Условия */
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 14px;
+  }
+  .block h2 {
+    margin: 0 0 3px;
+    font-family: "Unbounded", system-ui, sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  .block ul {
+    margin: 0;
+    padding-left: 14px;
+    display: grid;
+    gap: 2.5px;
+  }
+  .block li { font-size: 8.7pt; line-height: 1.34; }
+  .block p { margin: 0; font-size: 8.7pt; line-height: 1.35; }
+
+  /* Подписи */
+  .signs {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1.8px solid #12131A;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    font-size: 8.6pt;
+  }
+  .sign-box { display: grid; gap: 6px; }
+  .sign-box b { font-size: 8.8pt; }
+  .sign-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    font-size: 8.2pt;
+    color: #4A4B57;
+  }
+  .sign-row .u {
+    flex: 1;
+    border-bottom: 1.2px solid #12131A;
+    height: 13px;
+  }
+
+  @media print {
+    body { background: #FFFFFF; }
+    .toolbar { display: none; }
+    .sheet {
+      width: auto;
+      min-height: auto;
+      margin: 0;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span>Памятка-соглашение на 1 лист A4 — распечатайте или сохраните в PDF (Ctrl+P).</span>
+  <button class="print-btn" type="button" onclick="window.print()">Распечатать / PDF</button>
+</div>
+
+<main class="sheet">
+  <header class="head">
+    <div>
+      <h1>Лапы на диване — памятка-соглашение</h1>
+      <div class="head__sub">Детский сад для собак · Екатеринбург · договорённости на сезон</div>
+    </div>
+    <div class="head__meta">
+      <div>Дата: <b>«___» ____________ 202__ г.</b></div>
+      <div>Telegram: <b>@lapy_na_divane_bot</b> · lapynadivane@yandex.ru</div>
+    </div>
+  </header>
+
+  <section class="card">
+    <p class="card__title">
+      Карта собаки (заполняем на знакомстве)
+      <span>Группа: ☐ А (пн / ср / пт) &nbsp; ☐ Б (вт / чт / сб)</span>
+    </p>
+    <div class="fields">
+      <div class="field"><label>Кличка</label><div class="line"></div></div>
+      <div class="field"><label>Порода и возраст</label><div class="line"></div></div>
+      <div class="field"><label>Согласованное время забора / доставки</label><div class="line"></div></div>
+      <div class="field field--wide"><label>Адрес забора / доставки (подъезд, домофон)</label><div class="line"></div></div>
+      <div class="field"><label>Владелец и телефон (экстренная связь)</label><div class="line"></div></div>
+      <div class="field"><label>Рацион и порции</label><div class="line"></div></div>
+      <div class="field"><label>Аллергии и запрещённые продукты</label><div class="line"></div></div>
+      <div class="field"><label>Дата прививок и обработки от паразитов</label><div class="line"></div></div>
+      <div class="field field--full"><label>Особенности характера, привычки, на что обратить внимание</label><div class="line"></div></div>
+    </div>
+  </section>
+
+  <section class="cols">
+    <div class="block">
+      <h2>1. Формат и что входит</h2>
+      <ul>
+        <li>Сезон — один месяц в постоянной группе (до 5 собак, подбор по размеру), три закреплённых дня в неделю.</li>
+        <li>Входит: забор утром и доставка вечером, три прогулки, еда по карте собаки (корм закупает сад), осмотр и анализ крови раз в месяц в клинике рядом.</li>
+        <li>Время забора и доставки согласуется индивидуально; при изменении графика стороны предупреждают друг друга заранее.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>2. Оплата и пропуски</h2>
+      <ul>
+        <li>Стоимость сезона — <b>20 000 ₽</b>, 100% предоплата перед стартом после бесплатного знакомства и одного пробного дня. Доплат внутри сезона нет.</li>
+        <li>При досрочном выходе из сезона по инициативе владельца оплата не возвращается.</li>
+        <li>Пропуски (дела, отпуск и т. п.) не пересчитываются и не переносятся — оплачивается закреплённое место в группе. При болезни собаки по справке ветеринара вопрос решается по договорённости.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>3. Здоровье и допуск в группу</h2>
+      <ul>
+        <li>В группу принимаются только собаки с полным курсом актуальных прививок и обработкой от паразитов. Невакцинированные щенки к посещению не допускаются.</li>
+        <li>Владелец обязуется не приводить собаку при признаках инфекции, температуре, рвоте, диарее или течке и заранее предупредить об ухудшении самочувствия.</li>
+        <li>Владелец подтверждает, что честно сообщил об аллергиях, хронических состояниях и особенностях поведения собаки.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>4. Экстренные ситуации</h2>
+      <ul>
+        <li>Если во время дня собаке стало плохо или произошла травма, сад сразу звонит владельцу, идёт в ближайшую ветеринарную клинику и обеспечивает оказание экстренной помощи.</li>
+        <li>Если ситуация произошла по вине сада — расходы на лечение оплачивает сад. В остальных случаях (обострение хронических болезней, скрытые особенности здоровья и т. п.) лечение оплачивает владелец.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>5. Питание и безопасность</h2>
+      <ul>
+        <li>Кормление проходит строго по карте собаки; незапланированных угощений и смены корма без согласования нет.</li>
+        <li>Отбор работает в обе стороны: если собаке некомфортно в группе или её поведение небезопасно для других собак, сад вправе прекратить посещение с уведомлением владельца.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>6. Продление и связь</h2>
+      <ul>
+        <li>Собаки из текущего сезона сохраняют приоритет на место в следующем месяце при подтверждении до окончания текущего сезона.</li>
+        <li>Все договорённости по времени, рациону и изменениям фиксируются в переписке в Telegram и считаются согласованными обеими сторонами.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="signs">
+    <div class="sign-box">
+      <b>Владелец собаки</b>
+      <div class="sign-row"><span>ФИО</span><span class="u"></span></div>
+      <div class="sign-row"><span>Подпись</span><span class="u"></span><span>Дата</span><span class="u" style="max-width:70px"></span></div>
+    </div>
+    <div class="sign-box">
+      <b>Детский сад «Лапы на диване»</b>
+      <div class="sign-row"><span>ФИО</span><span class="u"></span></div>
+      <div class="sign-row"><span>Подпись</span><span class="u"></span><span>Дата</span><span class="u" style="max-width:70px"></span></div>
+    </div>
+  </footer>
+</main>
+
+</body>
+</html>
