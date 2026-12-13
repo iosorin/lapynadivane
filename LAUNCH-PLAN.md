@@ -9,10 +9,10 @@
 - [x] Создать бота в `@BotFather` и положить токен в `bot/.env`
 - [x] Уточнить точный `@username` бота (`@lapy_na_divane_bot`) и заменить заглушки Telegram по сайту
 - [x] Проверить почту `lapynadivane@yandex.ru` и создать пароль приложения Яндекса для `bot/.env` (`SMTP_PASS`)
-- [ ] Написать боту `@lapy_na_divane_bot` команду `/id` и прописать `ADMIN_CHAT_ID` в `.env` на сервере
+- [x] Написать боту `@lapy_na_divane_bot` команду `/id` и прописать `ADMIN_CHAT_ID` в `.env` на сервере
 - [x] Купить домен `lapynadivane.ru` (уже прописан в сайте, `robots.txt` и `sitemap.xml`)
-- [ ] Настроить DNS в Рег.ру (`@` и `www` → IP хостинга) и отключить автопродление на Конструктор и `.online`
-- [ ] Выложить статику сайта (GitHub Pages / Cloudflare Pages) и проверить отправку анкеты с телефона (подтвердить первое письмо активации от FormSubmit на почте)
+- [x] Настроить DNS в Рег.ру (`@` → GitHub Pages, `www` → `iosorin.github.io`) и включить `Enforce HTTPS` (отключить автопродление на Конструктор и `.online`)
+- [ ] Проверить отправку анкеты с телефона на `https://lapynadivane.ru` (подтвердить первое письмо активации от FormSubmit на почте) и прогнать тест в `@lapy_na_divane_bot`
 - [x] Поставить Telegram-бота на постоянный хостинг (запущен на Vultr: `lapynadivane-bot.service`)
 
 ## Этап 2. База доверия (1 час)
