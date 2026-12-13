@@ -7,6 +7,7 @@
 <meta name="description" content="Детский сад для собак в Екатеринбурге: группа до пяти собак, три прогулки, еда по карте, забираем утром и привозим вечером. Сезон на месяц — 20 000 ₽.">
 <link rel="canonical" href="https://lapynadivane.ru/">
 <meta name="robots" content="index, follow">
+<meta name="yandex-verification" content="3f02972c4bc7623b">
 <meta name="theme-color" content="#EEF1F8">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
@@ -647,8 +648,21 @@ html.no-js .bot-fab,html.no-js .bot-open{display:none}
 }
 .bot-links a.bot-tg{background:var(--cobalt);color:var(--surface)}
 </style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115056939', 'ym');
+
+    ym(115056939, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
+<noscript><div><img src="https://mc.yandex.ru/watch/115056939" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -1288,6 +1302,7 @@ html.no-js .bot-fab,html.no-js .bot-open{display:none}
     }
 
     function finish() {
+      if (typeof ym === 'function') ym(115056939, 'reachGoal', 'form_submit');
       opts.innerHTML = '';
       form.hidden = true;
       var text = buildSummary();
@@ -1333,6 +1348,7 @@ html.no-js .bot-fab,html.no-js .bot-open{display:none}
     }
 
     function openBot() {
+      if (!state.started && typeof ym === 'function') ym(115056939, 'reachGoal', 'bot_open');
       win.hidden = false;
       fab.hidden = true;
       if (!state.started) {
@@ -1359,6 +1375,11 @@ html.no-js .bot-fab,html.no-js .bot-open{display:none}
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !win.hidden) closeBot();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('a[href*="t.me/"]'), function (a) {
+      a.addEventListener('click', function () {
+        if (typeof ym === 'function') ym(115056939, 'reachGoal', 'tg_click');
+      });
     });
   })();
 </script>
