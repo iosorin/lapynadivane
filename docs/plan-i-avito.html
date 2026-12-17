@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Шпаргалка запуска — «Лапы на диване»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap">
+<style>
+  :root{
+    --bg:#EEF1F8;
+    --surface:#FFFFFF;
+    --ink:#12131A;
+    --soft:#4A4B57;
+    --coral:#FF5A3C;
+    --cobalt:#2B3BFF;
+    --sun:#FFC93C;
+    --f-head:"Unbounded",system-ui,-apple-system,sans-serif;
+    --f-body:"Onest",system-ui,-apple-system,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:128px;overflow-x:clip}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--f-body);
+    font-size:15.5px;
+    line-height:1.48;
+    overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:var(--f-head);margin:0;letter-spacing:-.02em;line-height:1.15}
+  h1{font-size:clamp(22px,2.8vw,32px)}
+  h2{font-size:clamp(18px,2.1vw,24px)}
+  h3{font-size:15.5px}
+  p{margin:0}
+  ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+  .wrap{max-width:1120px;margin-inline:auto;padding-inline:clamp(14px,3vw,28px)}
+
+  /* sticky top + tabs */
+  .bar{
+    position:sticky;top:0;z-index:30;
+    background:var(--surface);
+    border-bottom:3px solid var(--ink);
+    padding-block:12px;
+  }
+  .bar__in{display:grid;gap:10px}
+  .bar__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-weight:700;font-size:15px}
+  .brand__dot{
+    width:14px;height:14px;flex:0 0 auto;border-radius:4px;
+    background:var(--sun);border:2.5px solid var(--ink);
+  }
+  .bar__links{display:flex;flex-wrap:wrap;gap:8px;font-size:13.5px}
+  .bar__links a{
+    color:var(--ink);text-decoration:none;font-weight:600;
+    padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--bg);
+  }
+  .bar__links a:hover{background:var(--sun)}
+
+  .tabs{display:flex;flex-wrap:wrap;gap:8px}
+  .tab{
+    appearance:none;cursor:pointer;
+    padding:8px 14px;
+    border:2.5px solid var(--ink);border-radius:999px;
+    background:var(--bg);color:var(--ink);
+    font-family:var(--f-body);font-size:13.5px;font-weight:700;
+    box-shadow:3px 3px 0 var(--ink);
+    transition:translate .12s ease,box-shadow .12s ease;
+  }
+  .tab:hover{translate:-1px -1px;box-shadow:4px 4px 0 var(--ink)}
+  .tab.is-on{background:var(--cobalt);color:var(--surface)}
+  .tab--all.is-on{background:var(--sun);color:var(--ink)}
+
+  main{padding-block:26px 56px;display:grid;gap:28px}
+
+  .hero-note{
+    padding:18px 22px;
+    background:var(--sun);
+    border:3px solid var(--ink);border-radius:22px;
+    box-shadow:6px 6px 0 var(--ink);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;
+  }
+  .hero-note p{font-size:14.5px;max-width:68ch}
+
+  /* category panels */
+  .cat{
+    background:var(--surface);
+    border:3px solid var(--ink);border-radius:28px;
+    box-shadow:7px 7px 0 var(--ink);
+    padding:clamp(18px,2.8vw,28px);
+    display:grid;gap:18px;
+  }
+  .cat[hidden]{display:none}
+  .cat__head{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+    padding-bottom:12px;border-bottom:2.5px solid var(--bg);
+  }
+  .cat__badge{
+    font-size:12.5px;font-weight:700;
+    padding:5px 12px;border-radius:999px;
+    border:2px solid var(--ink);background:var(--bg);
+  }
+  .cat__badge--cobalt{background:var(--cobalt);color:var(--surface)}
+  .cat__badge--coral{background:var(--coral)}
+  .cat__badge--sun{background:var(--sun)}
+
+  .grid-2{display:grid;gap:14px}
+  .grid-3{display:grid;gap:14px}
+  @media(min-width:760px){
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+
+  .box{
+    padding:16px 18px;
+    background:var(--bg);
+    border:2.5px solid var(--ink);border-radius:18px;
+    display:grid;gap:9px;align-content:start;
+  }
+  .box--white{background:var(--surface)}
+  .box--sun{background:var(--sun)}
+  .box--cobalt{background:var(--cobalt);color:var(--surface)}
+  .box--cobalt .muted{color:rgba(255,255,255,.84)}
+  .box--dashed{background:var(--surface);border-style:dashed}
+  .muted{color:var(--soft);font-size:14px}
+
+  .kv{display:grid;gap:6px;font-size:14.5px}
+  .kv div{display:flex;flex-wrap:wrap;gap:6px}
+  .kv b{min-width:110px}
+
+  /* copyable snippets */
+  .copy-card{
+    border:2.5px solid var(--ink);border-radius:18px;
+    background:var(--bg);overflow:hidden;
+  }
+  .copy-card__top{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 14px;background:var(--surface);border-bottom:2px solid var(--ink);
+  }
+  .copy-card__top b{font-size:14px}
+  .copy-btn{
+    padding:6px 13px;cursor:pointer;
+    border:2px solid var(--ink);border-radius:999px;
+    background:var(--coral);color:var(--ink);
+    font-family:var(--f-body);font-size:13px;font-weight:700;
+    box-shadow:2px 2px 0 var(--ink);
+  }
+  .copy-btn.ok{background:var(--sun)}
+  .copy-card pre{
+    margin:0;padding:14px;
+    white-space:pre-wrap;word-break:break-word;
+    font-family:var(--f-body);font-size:14px;line-height:1.48;
+    color:var(--ink);
+  }
+
+  /* compact table */
+  .tbl-wrap{overflow-x:auto;border:2.5px solid var(--ink);border-radius:18px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface)}
+  th,td{padding:11px 14px;text-align:left;border-bottom:2px solid var(--bg);vertical-align:top}
+  th{background:var(--bg);font-family:var(--f-head);font-size:12.5px}
+  tr:last-child td{border-bottom:none}
+
+  /* checklist */
+  .week-list{display:grid;gap:12px}
+  .week{
+    padding:14px 16px;
+    border:2.5px solid var(--ink);border-radius:18px;background:var(--bg);
+    display:grid;gap:10px;
+  }
+  .chk{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:14.5px}
+  .chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--cobalt);flex:0 0 auto;cursor:pointer}
+  .chk input:checked + span{text-decoration:line-through;color:var(--soft)}
+
+  @media(max-width:599px){
+    .tab{padding:6px 11px;font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <div class="bar__top">
+      <div class="brand">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span>Лапы на диване · рабочая шпаргалка</span>
+      </div>
+      <div class="bar__links">
+        <a href="../index.html">Открыть сайт</a>
+        <a href="pamyatka-soglashenie.html">Памятка-договор</a>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Категории">
+      <button type="button" class="tab tab--all is-on" data-tab="all">Всё сразу</button>
+      <button type="button" class="tab" data-tab="pos">1. Позиционирование</button>
+      <button type="button" class="tab" data-tab="avito">2. Авито и ответы</button>
+      <button type="button" class="tab" data-tab="format">3. Идеи формата</button>
+      <button type="button" class="tab" data-tab="channels">4. Каналы (0 ₽)</button>
+      <button type="button" class="tab" data-tab="plan">5. План на 4 недели</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero-note">
+    <div>
+      <h1>Как набрать первую группу за 30 дней</h1>
+      <p>Всё разделено по темам без повторов. Кликайте вкладки сверху, чтобы видеть только нужный блок, и копируйте готовые тексты в один клик.</p>
+    </div>
+    <span class="cat__badge">Цель: 3–5 собак в Группу А · бюджет 0–3 000 ₽ · без лица владельца</span>
+  </section>
+
+  <!-- 1. ПОЗИЦИОНИРОВАНИЕ -->
+  <section class="cat" id="pos" data-panel="pos">
+    <div class="cat__head">
+      <h2>1. Позиционирование и психология</h2>
+      <span class="cat__badge cat__badge--cobalt">Смысл и отстройка</span>
+    </div>
+
+    <div class="box box--sun">
+      <h3>Почему раньше путали с передержкой</h3>
+      <p>В голове человека нет полки «детский сад на месяц». Когда он видел «забираем — гуляем — 20 000 ₽», мозг относил это либо к <b>передержке на отпуск</b>, либо к <b>дорогому выгульщику</b>. Решение: прямо показать разницу задач и две стороны выгоды.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="box box--dashed">
+        <h3>Выгульщик</h3>
+        <p class="muted">40 минут на поводке. Остальные 8 часов собака снова одна у двери. Корм, врач и усталый вечер на вас.</p>
+      </article>
+      <article class="box box--dashed">
+        <h3>Обычная передержка</h3>
+        <p class="muted"><b>Камера хранения на отпуск:</b> проходной двор из новых собак каждые пару дней. Сами везёте корм и миски.</p>
+      </article>
+      <article class="box box--sun">
+        <h3>Детский сад</h3>
+        <p><b>Своя жизнь у собаки и свобода у вас:</b> закрытая стая до 5 друзей, отдых без клеток и муштры, забор, корм и врач внутри.</p>
+      </article>
+    </div>
+
+    <div class="grid-2">
+      <article class="box">
+        <h3>Сторона собаки</h3>
+        <ul>
+          <li><b>Своя стая:</b> 4–5 знакомых собак одного размера, без ежедневного стресса от новичков.</li>
+          <li><b>Нет одиночества:</b> вместо 9 часов у двери — 3 прогулки, запахи и живое общение.</li>
+          <li><b>Социализация:</b> учится ровно общаться и отдыхать рядом с сородичами.</li>
+        </ul>
+      </article>
+      <article class="box">
+        <h3>Сторона владельца</h3>
+        <ul>
+          <li><b>Снята 99% быта:</b> дорога, корм по карте, прогулки и ежемесячный врач — не на вас.</li>
+          <li><b>Уходит чувство вины:</b> днём на работе вы спокойны, а не смотрите с тревогой в камеру.</li>
+          <li><b>Чистая любовь вечером:</b> дома ждёт нагулянная собака, с которой хочется обниматься.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="box box--cobalt">
+      <h3>Как закрываем страхи без вашего лица и паспорта</h3>
+      <p class="muted">1) Живое знакомство и целый бесплатный пробный день <b>до оплаты</b>. 2) Отбор в обе стороны (не берём всех подряд). 3) Простая <a href="pamyatka-soglashenie.html" style="color:var(--sun);font-weight:700">памятка условий на 1 лист</a> вместо договорённостей «на словах».</p>
+    </div>
+  </section>
+
+  <!-- 2. АВИТО -->
+  <section class="cat" id="avito" data-panel="avito">
+    <div class="cat__head">
+      <h2>2. Авито: объявление и быстрые ответы</h2>
+      <span class="cat__badge cat__badge--coral">Готово к вставке</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <h3>Настройки карточки на Авито</h3>
+        <div class="kv">
+          <div><b>Категория:</b><span>Услуги → Уход за животными (Екатеринбург)</span></div>
+          <div><b>Цена в поле:</b><span>20 000 ₽ (в первом абзаце сразу пишем «за месяц»)</span></div>
+          <div><b>Заголовок:</b><span>Детский сад для собак с трансфером на месяц</span></div>
+        </div>
+      </div>
+      <div class="box">
+        <h3>Что загрузить в фото (готово в docs/avito-cards)</h3>
+        <ul>
+          <li><b>Уже сгенерированы 4 слайда 1200×900:</b> обложка, сравнение с передержкой, что входит в 20 000 ₽ и 3 шага старта — лежат в <code>docs/avito-cards/</code>.</li>
+          <li><b>По желанию (1–2 простых кадра без лица и ремонта):</b> распечатанная «Карта собаки» на столе или ваша собака на прогулке/диване.</li>
+          <li><b>Живые фото группы</b> добавите уже после старта первых 3–5 собак — сейчас честно пишем «набор первой группы».</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-card__top">
+        <b>Текст объявления на Авито</b>
+        <button type="button" class="copy-btn" data-copy="avito-body">Копировать</button>
+      </div>
+      <pre id="avito-body">Не передержка на отпуск и не выгульщик на 30 минут. Открываем набор в первую закрытую группу детского сада для собак в Екатеринбурге: своя жизнь у собаки и свобода у вас.
+
+В чём разница: передержка — это камера хранения с потоком чужих собак на отпуск, где вы сами везёте миски и корм. У нас — постоянная маленькая стая и 99% бытовой и эмоциональной заботы сняты с вас.
+
+Что меняется у вас:
+— пока вы на работе, больше нет тревоги и чувства вины «она там 9 часов одна у двери»;
+— утром забираем прямо от двери в удобное время, вечером привозим нагулянную, накормленную и с чистыми лапами;
+— корм покупаем сами, график держим под вас — дома остаётся просто любовь и спокойный вечер.
+
+Что получает собака:
+— постоянная компания (максимум 5 собак, подбор по размеру и характеру — без текучки, клеток и муштры);
+— три прогулки, живое общение и естественная социализация;
+— один постоянный человек, питание по индивидуальной карте и осмотр с анализом крови раз в месяц в клинике рядом.
+
+Почему нет разовой передержки на 1–3 дня:
+Если пускать случайных собак каждый день, группа постоянно меняется — собаки нервничают и не успевают подружиться. Поэтому продаётся только место на месяц:
+• Группа А: пн / ср / пт (идёт набор 1-й группы, до 5 мест)
+• Группа Б: вт / чт / сб (до 5 мест)
+
+Стоимость сезона на месяц — 20 000 ₽ (всё включено: трансфер туда-обратно, 3 прогулки, корм по карте, врач, место в группе). Никаких доплат.
+
+Начинаем без риска и предоплаты:
+1. Коротко списываемся и договариваемся о живом знакомстве.
+2. Заполняем карту собаки (рацион, аллергии, привычки) и показываем условия на 1 лист.
+3. Проводим один бесплатный пробный день. Платите, только если собаке и вам всё подошло.
+
+Кого не сможем взять: невакцинированных щенков, собак с агрессией или тяжёлой паникой в разлуке, а также на разовое размещение на время отпуска.
+
+Напишите в чат Авито, в Telegram @lapy_na_divane_bot или оставьте анкету на сайте lapynadivane.ru — сразу укажите породу, возраст, район и пару слов о характере.</pre>
+    </div>
+
+    <div class="grid-3">
+      <div class="copy-card">
+        <div class="copy-card__top">
+          <b>Если просят «на 5 дней отпуска»</b>
+          <button type="button" class="copy-btn" data-copy="reply-vac">Копировать</button>
+        </div>
+        <pre id="reply-vac">Спасибо за запрос! У нас регулярный детский сад 3 раза в неделю (только на месяц и с постоянной группой до 5 собак, чтобы не было текучки и стресса), поэтому на разовый отпуск не берём. Если потом понадобится формат на рабочие будни — будем рады познакомиться!</pre>
+      </div>
+      <div class="copy-card">
+        <div class="copy-card__top">
+          <b>Если просят «один день за 1000 ₽»</b>
+          <button type="button" class="copy-btn" data-copy="reply-day">Копировать</button>
+        </div>
+        <pre id="reply-day">Разовых заходов нет, потому что суть сада — постоянные друзья: одни и те же 5 собак весь месяц. Но чтобы вы ничего не теряли, первый шаг бесплатный: живое знакомство и один целый пробный день в группе. После него решите, идти ли на месяц за 20 000 ₽ (трансфер, корм, 3 прогулки и врач уже внутри). Какая у вас порода и район?</pre>
+      </div>
+      <div class="copy-card">
+        <div class="copy-card__top">
+          <b>Перевод в анкету / бота</b>
+          <button type="button" class="copy-btn" data-copy="reply-bot">Копировать</button>
+        </div>
+        <pre id="reply-bot">Время забора и возврата подстраиваем под ваш график. Удобнее всего оставить анкету за 1 минуту в Telegram @lapy_na_divane_bot или на сайте lapynadivane.ru — там сразу есть памятка условий на 1 лист, а я подскажу по местам в вашем районе.</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ИДЕИ ФОРМАТА -->
+  <section class="cat" id="format" data-panel="format">
+    <div class="cat__head">
+      <h2>3. Идеи по формату (бюджет 0–500 ₽)</h2>
+      <span class="cat__badge cat__badge--sun">Делает разницу ощутимой</span>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Что добавить в услугу</th>
+            <th>Зачем это клиенту</th>
+            <th>Бюджет</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>15-секундный «кружок» или 1–2 фото дня</b><br><span class="muted">В личный чат, только собаки без вашего лица</span></td>
+            <td>В обед человек видит свою собаку весёлой среди друзей — тревога и чувство вины исчезают мгновенно.</td>
+            <td>0 ₽<br><span class="muted">2 мин/день</span></td>
+          </tr>
+          <tr>
+            <td><b>«Чистые лапы и расчёсывание» перед домом</b><br><span class="muted">Мытьё и сушка после третьей прогулки</span></td>
+            <td>Хозяин встречает у порога чистую ухоженную собаку — эффект «сняли 99% быта» чувствуется за 5 секунд.</td>
+            <td>~400 ₽<br><span class="muted">полотенца/щётка</span></td>
+          </tr>
+          <tr>
+            <td><b>Сводка месяца по Карте собаки</b><br><span class="muted">Короткая заметка раз в месяц</span></td>
+            <td>Вес, аппетит, с кем подружилась, напоминание о клещах и прививке. Работает на продление без скидок.</td>
+            <td>0 ₽<br><span class="muted">сообщение в ТГ</span></td>
+          </tr>
+          <tr>
+            <td><b>Бытовые привычки среды</b><br><span class="muted">Спокойная езда в авто и ожидание миски</span></td>
+            <td>Ценность выше передержки без громких обещаний про «исправим психику за месяц».</td>
+            <td>0 ₽</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--dashed">
+      <h3>Чего НЕ делать на старте</h3>
+      <ul>
+        <li><b>Не дробить месяц и не продавать «тестовую неделю»</b> — сразу пойдут клиенты как на передержку, и постоянный состав сломается.</li>
+        <li><b>Не давать скидку на первый месяц</b> — скидочники чаще уходят через месяц; лучше держать честный бесплатный пробный день.</li>
+        <li><b>Не ждать 10 собак</b> — стартуйте Группу А (пн/ср/пт), как только наберёте первые 3–5 подходящих.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. КАНАЛЫ -->
+  <section class="cat" id="channels" data-panel="channels">
+    <div class="cat__head">
+      <h2>4. Каналы привлечения без бюджета и без лица</h2>
+      <span class="cat__badge cat__badge--cobalt">От максимального эффекта</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <h3>1. Партнёрка: грумеры, кинологи, ветклиники</h3>
+        <p class="muted"><b>Бюджет: 0 ₽ предоплаты</b> (2 500 ₽ партнёру только с оплатившего первый месяц). Оставляете на стойке 15 стикер-открыток с QR на <code>@lapy_na_divane_bot</code>. Клиента приводит уже доверенный специалист.</p>
+      </div>
+      <div class="box">
+        <h3>2. Чаты ЖК и породные чаты через админов</h3>
+        <p class="muted"><b>Бюджет: 0–1 500 ₽.</b> Не с личного аккаунта, а через админа крупного ЖК (Академ, Широкая Речка, Юг-Центр, Ботаника): сначала полезный разбор про одиночество дома, внизу — приглашение на пробный день.</p>
+      </div>
+      <div class="box">
+        <h3>3. Авито + Яндекс Карты / 2ГИС</h3>
+        <p class="muted"><b>Бюджет: 0 ₽.</b> Обновить фото и текст на Авито, а в Яндекс Бизнесе и 2ГИС заполнить раздел «Цены и услуги» + выложить 5 живых фото без лиц и 2 новости.</p>
+      </div>
+      <div class="box">
+        <h3>4. Анонимный канал «Дневник дивана · Екб»</h3>
+        <p class="muted"><b>Бюджет: 0 ₽.</b> 2–3 короткие заметки в неделю (лапы, прогулки, наблюдения), ссылка в био бота. Снимает страх «ноунейма» у тех, кто пришёл с Авито или открытки.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="copy-card">
+        <div class="copy-card__top">
+          <b>Шаблон грумеру / кинологу / в клинику</b>
+          <button type="button" class="copy-btn" data-copy="msg-partner">Копировать</button>
+        </div>
+        <pre id="msg-partner">Привет! Мы запустили в Екб камерный детский сад для собак «Лапы на диване» — не передержка на отпуск, а постоянная группа до 5 собак 3 дня в неделю с трансфером от двери, кормом по карте и прогулками (20 000 ₽/мес, первый пробный день бесплатный).
+
+Если к вам приходят клиенты, у которых собака скучает одна дома или разносит квартиру от скуки — можно рекомендовать нас. Платим 2 500 ₽ с каждой собаки, которая после бесплатного пробного дня остаётся на месяц (от вас минимум — просто дать контакт или положить наши открытки с QR). Посмотреть формат можно на lapynadivane.ru или в @lapy_na_divane_bot.</pre>
+      </div>
+      <div class="copy-card">
+        <div class="copy-card__top">
+          <b>Нативный пост для чата ЖК (через админа)</b>
+          <button type="button" class="copy-btn" data-copy="msg-chat">Копировать</button>
+        </div>
+        <pre id="msg-chat">Если ваша собака остаётся дома на 8–9 часов одна, чаще всего это не «вредный характер», а простая скука и нехватка компании. Короткий чеклист, как отличить скуку от тревоги разлуки, собрали тут: lapynadivane.ru/wiki/sobaka-odna-doma.html
+
+Кстати, сейчас в Екатеринбурге добираем первую закрытую мини-группу детского сада для собак «Лапы на диване» (максимум 5 собак одного размера, забор утром и возврат вечером, три прогулки, корм и врач внутри). Не передержка — состав постоянный на месяц. Знакомство и первый пробный день бесплатные.
+
+Кому актуально разгрузить будни — напишите породу и возраст в бот @lapy_na_divane_bot.</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ПЛАН НА 4 НЕДЕЛИ -->
+  <section class="cat" id="plan" data-panel="plan">
+    <div class="cat__head">
+      <h2>5. План действий на 4 недели</h2>
+      <span class="cat__badge">Прогресс сохраняется в браузере</span>
+    </div>
+
+    <div class="week-list">
+      <div class="week">
+        <h3>Неделя 1 — Упаковка доверия и правка Авито</h3>
+        <label class="chk"><input type="checkbox" data-chk="w1-1"><span>Взять 4 готовых слайда из <code>docs/avito-cards/</code> (плюс по желанию 1 фото распечатанной Карты собаки / своей собаки без ремонта и лиц).</span></label>
+        <label class="chk"><input type="checkbox" data-chk="w1-2"><span>Обновить текст и слайды на Авито, заполнить цены и слайды в Яндекс Бизнес / 2ГИС.</span></label>
+        <label class="chk"><input type="checkbox" data-chk="w1-3"><span>Создать ТГ-канал «Дневник дивана · Екб» с 3 стартовыми постами и закрепить в био бота.</span></label>
+        <label class="chk"><input type="checkbox" data-chk="w1-4"><span>Заказать 50–100 стикер-открыток с QR-кодом на @lapy_na_divane_bot (~1 000 ₽).</span></label>
+      </div>
+
+      <div class="week">
+        <h3>Неделя 2 — Партнёры рядом</h3>
+        <label class="chk"><input type="checkbox" data-chk="w2-1"><span>Собрать список из 10–15 грумеров, частных кинологов и зоомагазинов в удобных районах.</span></label>
+        <label class="chk"><input type="checkbox" data-chk="w2-2"><span>Отправить предложение о партнёрстве (2 500 ₽ за приведённого клиента) и договориться с 3–5 точками.</span></label>
+        <label class="chk"><input type="checkbox" data-chk="w2-3"><span>Разложить открытки с QR-кодом у согласившихся партнёров.</span></label>
+      </div>
+
+      <div class="week">
+        <h3>Неделя 3 — Районные чаты и первые пробные дни</h3>
+        <label class="chk"><input type="checkbox" data-chk="w3-1"><span>Договориться с админами 5–8 чатов ЖК / собачников о публикации полезного поста.</span></label>
+        <label class="chk"><input type="checkbox" data-chk="w3-2"><span>Провести первые живые знакомства и бесплатные пробные дни (снимать фото/кружки на прогулке).</span></label>
+      </div>
+
+      <div class="week">
+        <h3>Неделя 4 — Старт Группы А и сарафан</h3>
+        <label class="chk"><input type="checkbox" data-chk="w4-1"><span>Запустить Группу А (пн/ср/пт) при первых 3–5 подходящих собаках, не дожидаясь всех 10 мест.</span></label>
+        <label class="chk"><input type="checkbox" data-chk="w4-2"><span>Собрать первые 2–3 отзыва («кличка + район», без фамилий) и добавить на сайт и Авито.</span></label>
+        <label class="chk"><input type="checkbox" data-chk="w4-3"><span>Попросить первых клиентов позвать друга с выгульной площадки в ту же группу.</span></label>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  (function () {
+    var tabs = document.querySelectorAll('.tab');
+    var panels = document.querySelectorAll('[data-panel]');
+
+    function setTab(id) {
+      tabs.forEach(function (t) {
+        t.classList.toggle('is-on', t.getAttribute('data-tab') === id);
+      });
+      panels.forEach(function (p) {
+        p.hidden = id !== 'all' && p.getAttribute('data-panel') !== id;
+      });
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        setTab(t.getAttribute('data-tab'));
+      });
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var el = document.getElementById(btn.getAttribute('data-copy'));
+        if (!el) return;
+        navigator.clipboard.writeText(el.textContent).then(function () {
+          var orig = btn.textContent;
+          btn.textContent = 'Скопировано';
+          btn.classList.add('ok');
+          setTimeout(function () {
+            btn.textContent = orig;
+            btn.classList.remove('ok');
+          }, 1500);
+        });
+      });
+    });
+
+    document.querySelectorAll('input[data-chk]').forEach(function (cb) {
+      var key = 'lnd-plan-' + cb.getAttribute('data-chk');
+      try {
+        cb.checked = localStorage.getItem(key) === '1';
+        cb.addEventListener('change', function () {
+          localStorage.setItem(key, cb.checked ? '1' : '0');
+        });
+      } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

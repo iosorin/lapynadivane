@@ -39,8 +39,8 @@ PLACEHOLDERS = {
 }
 
 # Запрещённые формулировки (AGENTS.md §2–§4).
+# Примечание: «передержка» запрещена везде, кроме отдельного блока отстройки #compare на главной.
 FORBIDDEN = [
-    ("передержка", r"передержк"),
     ("«почти месяц»", r"почти\s+месяц"),
     ("фиксированное время", r"\b([01]?\d|2[0-3]):[0-5]\d\b"),
     ("цена за день", r"цена\s+за\s+день|за\s+день\s+—\s*\d"),
@@ -262,6 +262,12 @@ def check_wording(pages):
                 start = max(0, m.start() - 40)
                 snippet = visible[start : m.end() + 40].strip()
                 problems.append(f"{page}: {label} — «…{snippet}…»")
+        # «Передержка» запрещена в метаданных, JSON-LD и везде вне отдельного блока #compare на index.html.
+        outside_compare = re.sub(r'<section[^>]*id="compare"[^>]*>.*?</section>', " ", html, flags=re.S)
+        for m in re.finditer(r"передержк", outside_compare, re.I):
+            start = max(0, m.start() - 40)
+            snippet = WS_RE.sub(" ", outside_compare[start : m.end() + 40]).strip()
+            problems.append(f"{page}: «передержка» вне блока #compare — «…{snippet}…»")
     return problems
 
 
