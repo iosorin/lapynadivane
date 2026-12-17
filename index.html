@@ -264,61 +264,33 @@ p{margin:0}
 }
 
 /* ---------- 2.5 compare (#compare) ---------- */
-.cmp-table{
+.compare__grid{display:grid;gap:clamp(16px,2.2vw,24px);align-items:stretch}
+.compare__card{
+  padding:clamp(20px,2.4vw,26px);
+  background:var(--bg);color:var(--ink);
+  border:2.5px dashed rgba(18,19,26,.42);border-radius:var(--r-md);
+  display:grid;gap:14px;align-content:start;
+}
+.compare__card--accent{
+  background:var(--sun);
   border:3px solid var(--ink);border-radius:var(--r-lg);
   box-shadow:8px 8px 0 var(--ink);
-  background:var(--surface);overflow:hidden;
+  rotate:-.7deg;
 }
-.cmp-row{
-  display:grid;
-  grid-template-columns:minmax(130px,.72fr) repeat(3,minmax(0,1fr));
-  border-bottom:2.5px solid rgba(18,19,26,.16);
+.compare__top{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.compare__tag{
+  font-size:12.5px;font-weight:700;padding:4px 11px;
+  border-radius:var(--r-pill);border:2px solid var(--ink);
+  background:var(--surface);color:var(--ink);
 }
-.cmp-row:last-child{border-bottom:none}
-.cmp-row--head{
-  background:var(--bg);
-  border-bottom:3px solid var(--ink);
-}
-.cmp-cell{
-  padding:clamp(12px,1.7vw,18px) clamp(12px,1.8vw,20px);
-  font-size:14.5px;line-height:1.45;color:var(--ink-soft);
-  border-right:2px solid rgba(18,19,26,.14);
-}
-.cmp-cell:last-child{border-right:none}
-.cmp-cell--axis{
-  font-family:var(--f-display);font-size:13px;font-weight:700;
-  color:var(--ink);background:var(--bg);
-}
-.cmp-row--head .cmp-cell{
-  font-family:var(--f-display);font-size:14.5px;font-weight:700;color:var(--ink);
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;
-}
-.cmp-cell--garden{
-  background:var(--sun);color:var(--ink);
-  border-left:3px solid var(--ink);
-}
-.cmp-row--head .cmp-cell--garden{background:var(--cobalt);color:var(--surface)}
-.cmp-cell b{color:var(--ink);font-weight:700}
-.cmp-tag{
-  font-family:var(--f-text);font-size:11.5px;font-weight:700;
-  padding:4px 10px;border-radius:var(--r-pill);
-  border:2px solid var(--ink);background:var(--surface);color:var(--ink);
-}
-.cmp-row--head .cmp-cell--garden .cmp-tag{background:var(--coral);color:var(--ink)}
-.cmp-m-label{display:none}
-@media (max-width:819px){
-  .cmp-row{grid-template-columns:1fr;border-bottom:3px solid var(--ink)}
-  .cmp-row--head{display:none}
-  .cmp-cell{border-right:none;border-bottom:1.5px solid rgba(18,19,26,.12);padding:11px 16px}
-  .cmp-cell:last-child{border-bottom:none}
-  .cmp-cell--axis{font-size:14px;padding:12px 16px;border-bottom:2px solid var(--ink)}
-  .cmp-cell--garden{border-left:none;border-top:2.5px solid var(--ink)}
-  .cmp-m-label{
-    display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;
-    letter-spacing:.05em;color:var(--ink-soft);margin-bottom:3px;
-  }
-  .cmp-cell--garden .cmp-m-label{color:var(--ink)}
-}
+.compare__card--accent .compare__tag{background:var(--coral);border-width:2.5px}
+.compare__rows{margin:0;display:grid;gap:10px}
+.compare__rows div{display:grid;gap:2px}
+.compare__rows dt{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft)}
+.compare__card--accent .compare__rows dt{color:var(--ink)}
+.compare__rows dd{margin:0;font-size:14.5px;line-height:1.42;color:var(--ink-soft)}
+.compare__card--accent .compare__rows dd{color:var(--ink)}
+.compare__rows b{color:var(--ink);font-weight:700}
 
 /* ---------- 3. day (#day) ---------- */
 .day__board{
@@ -581,12 +553,13 @@ html.js [data-pop="3"]{animation-delay:.2s}
 }
 @media (min-width:920px){
   .hero__grid{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(36px,4vw,60px)}
+  .compare__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .offer__grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
   .foot__grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.7fr) minmax(0,.85fr) minmax(0,.85fr)}
 }
 @media (max-width:919px){
   .top__nav{display:none}
-  .scene,.scene__price,.pass,.dogcard,.about__card--sun,.five__card{rotate:0deg!important}
+  .scene,.scene__price,.pass,.dogcard,.about__card--sun,.five__card,.compare__card--accent{rotate:0deg!important}
 }
 @media (max-width:599px){
   .top__in{gap:12px}
@@ -799,12 +772,12 @@ html.no-js .bot-fab,html.no-js .bot-open{display:none}
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <span class="pill" data-pop="1"><span class="pill__dot" aria-hidden="true"></span>Екатеринбург · Детский сад · Dog Wellness</span>
+        <span class="pill" data-pop="1"><span class="pill__dot" aria-hidden="true"></span>Екатеринбург · Детский сад для собак</span>
         <h1 data-pop="1">Своя жизнь у собаки. Свобода у вас</h1>
-        <p class="lead" data-pop="2">Клубная группа до пяти собак с фокусом на самочувствии и ритме дня. Забираем утром, привозим вечером — с вас снято 99% быта и тревоги.</p>
+        <p class="lead" data-pop="2">Закрытая группа до пяти собак с отлаженным дневным ритмом и личным вниманием без муштры. Забираем утром, привозим вечером — с вас снято 99% быта и тревоги.</p>
         <div class="hero__pills" data-pop="2">
           <span class="pill pill--sun">До 5 собак</span>
-          <span class="pill">Велнес-подход</span>
+          <span class="pill">Своя компания</span>
           <span class="pill">Трансфер, корм и врач</span>
         </div>
         <div class="hero__actions" data-pop="3">
@@ -865,8 +838,8 @@ html.no-js .bot-fab,html.no-js .bot-open{display:none}
           </div>
           <ul class="about__list">
             <li><span><b>Постоянная стая (4–5 друзей).</b> Одни и те же собаки близкого размера весь месяц, без текучки чужаков.</span></li>
-            <li><span><b>Среда благополучия без муштры.</b> Три прогулки, игры, отдых и забота с учётом её привычек и темпа.</span></li>
-            <li><span><b>Мягкая социализация.</b> Учится ровно общаться и спокойно отдыхать рядом с другими вместо 8 часов в пустой квартире.</span></li>
+            <li><span><b>Насыщенный день без муштры.</b> Нюхательные прогулки, игры с друзьями, контакт с человеком и спокойный отдых.</span></li>
+            <li><span><b>Мягкая социализация.</b> Учится ровно общаться и отдыхать рядом с другими вместо 8 часов в пустой квартире.</span></li>
           </ul>
         </article>
         <article class="about__card about__card--sun">
@@ -875,9 +848,9 @@ html.no-js .bot-fab,html.no-js .bot-open{display:none}
             <h3>У вас — свобода и покой</h3>
           </div>
           <ul class="about__list">
-            <li><span><b>Уходит чувство вины днём.</b> На работе и в делах вы знаете, что собака при деле и под полным вниманием.</span></li>
-            <li><span><b>Снято 99% бытовой нагрузки.</b> Забор от двери, выгул, закупка корма по карте и ежемесячный врач уже решены.</span></li>
-            <li><span><b>Дома остаётся чистая любовь.</b> Вечером встречаете довольную нагулянную собаку — без усталой рутины после работы.</span></li>
+            <li><span><b>Уходит чувство вины днём.</b> Знаете, что собака при деле и среди своих; по случаю шлём живые кружочки с прогулки.</span></li>
+            <li><span><b>Снято 99% бытовой нагрузки.</b> Дорога от двери, выгул, закупка корма по карте и ежемесячный врач уже решены.</span></li>
+            <li><span><b>Дома остаётся чистая любовь.</b> Вечером встречаете довольную нагулянную собаку без усталой рутины после работы.</span></li>
           </ul>
         </article>
       </div>
@@ -887,40 +860,46 @@ html.no-js .bot-fab,html.no-js .bot-open{display:none}
   <section class="sec sec--white" id="compare" aria-labelledby="compare-h">
     <div class="wrap">
       <div class="head">
-        <h2 id="compare-h">Чем это отличается от домашней передержки и гостиницы</h2>
-        <p class="lead">На передержке за собакой приглядывают «между делом» на фоне своей работы или держат в потоке. Здесь весь день посвящён только состоянию пяти собак.</p>
+        <h2 id="compare-h">Чем это отличается от домашней передержки и выгула</h2>
+        <p class="lead">На домашней передержке приглядывают по остаточному принципу на фоне своих дел. Здесь весь день заранее выстроен вокруг пяти собак.</p>
       </div>
-      <div class="cmp-table">
-        <div class="cmp-row cmp-row--head">
-          <div class="cmp-cell cmp-cell--axis">Критерий</div>
-          <div class="cmp-cell">Домашняя передержка и выгул</div>
-          <div class="cmp-cell">Массовая зоогостиница</div>
-          <div class="cmp-cell cmp-cell--garden">Лапы на диване <span class="cmp-tag">dog wellness</span></div>
-        </div>
-        <div class="cmp-row">
-          <div class="cmp-cell cmp-cell--axis">Фокус внимания</div>
-          <div class="cmp-cell"><span class="cmp-m-label">Домашняя передержка и выгул</span><b>«Между делом».</b> Человек занят своей работой или заходит на 40 минут — главное, чтобы ничего не сломали.</div>
-          <div class="cmp-cell"><span class="cmp-m-label">Массовая зоогостиница</span>Поток из 15+ собак, сменный персонал, минимум личного контакта.</div>
-          <div class="cmp-cell cmp-cell--garden"><span class="cmp-m-label">Лапы на диване · dog wellness</span><b>Весь день посвящён группе.</b> Без совмещения со второй работой и случайных смен.</div>
-        </div>
-        <div class="cmp-row">
-          <div class="cmp-cell cmp-cell--axis">Стая и среда</div>
-          <div class="cmp-cell"><span class="cmp-m-label">Домашняя передержка и выгул</span>Случайная сборная солянка на отпуска или 8 часов одиночества в квартире после выгула.</div>
-          <div class="cmp-cell"><span class="cmp-m-label">Массовая зоогостиница</span>Боксы, шумный зал и постоянный стресс от новых чужих собак.</div>
-          <div class="cmp-cell cmp-cell--garden"><span class="cmp-m-label">Лапы на диване · dog wellness</span><b>Закрытый круг до 5 собак</b> одного размера на весь месяц. Состав не меняется.</div>
-        </div>
-        <div class="cmp-row">
-          <div class="cmp-cell cmp-cell--axis">Самочувствие</div>
-          <div class="cmp-cell"><span class="cmp-m-label">Домашняя передержка и выгул</span>Задача — просто дотянуть до вашего прихода, без системы отдыха, питания и контроля.</div>
-          <div class="cmp-cell"><span class="cmp-m-label">Массовая зоогостиница</span>Шаблонный распорядок, как в камере хранения.</div>
-          <div class="cmp-cell cmp-cell--garden"><span class="cmp-m-label">Лапы на диване · dog wellness</span><b>Велнес-ритм:</b> 3 прогулки, баланс игры и сна, питание по карте, чекап в клинике.</div>
-        </div>
-        <div class="cmp-row">
-          <div class="cmp-cell cmp-cell--axis">Что на вас</div>
-          <div class="cmp-cell"><span class="cmp-m-label">Домашняя передержка и выгул</span>Весь быт на вас: сами везёте собаку, корм и миски, или переживаете весь рабочий день.</div>
-          <div class="cmp-cell"><span class="cmp-m-label">Массовая зоогостиница</span>Дорога туда-обратно, доплаты за опции и тревога, как она там среди толпы.</div>
-          <div class="cmp-cell cmp-cell--garden"><span class="cmp-m-label">Лапы на диване · dog wellness</span><b>Снято 99% рутины.</b> Забираем от двери, кормим своим кормом, привозим чистую вечером.</div>
-        </div>
+      <div class="compare__grid">
+        <article class="compare__card">
+          <div class="compare__top">
+            <h3>Выгульщик</h3>
+            <span class="compare__tag">40 минут в день</span>
+          </div>
+          <dl class="compare__rows">
+            <div><dt>Фокус</dt><dd>Вывести на поводке по нужде и уйти.</dd></div>
+            <div><dt>Кто рядом</dt><dd>Никого — остальные 8 часов снова одна у входной двери.</dd></div>
+            <div><dt>День собаки</dt><dd>Туалет и короткая разминка, без общения с сородичами.</dd></div>
+            <div><dt>Что на вас</dt><dd>Закупка корма, врач, вечерний выгул и тревога за пустой день.</dd></div>
+          </dl>
+        </article>
+        <article class="compare__card">
+          <div class="compare__top">
+            <h3>Домашняя передержка</h3>
+            <span class="compare__tag">пригляд «между делом»</span>
+          </div>
+          <dl class="compare__rows">
+            <div><dt>Фокус</dt><dd>Человек занят своими делами, следит краем глаза, чтобы ничего не сломали.</dd></div>
+            <div><dt>Кто рядом</dt><dd>Сборная солянка на выходные и отпуска — частая текучка чужих собак.</dd></div>
+            <div><dt>День собаки</dt><dd>Просто переждать ваше отсутствие без выстроенного режима и контакта.</dd></div>
+            <div><dt>Что на вас</dt><dd>Сами везёте собаку, мешок корма и миски, переживая за состояние.</dd></div>
+          </dl>
+        </article>
+        <article class="compare__card compare__card--accent">
+          <div class="compare__top">
+            <h3>Лапы на диване</h3>
+            <span class="compare__tag">своё место и ритм</span>
+          </div>
+          <dl class="compare__rows">
+            <div><dt>Фокус</dt><dd><b>Отлаженный дневной ритм</b> для пяти собак, без посторонней текучки.</dd></div>
+            <div><dt>Кто рядом</dt><dd><b>Постоянная стая на месяц</b> одного размера и совместимого нрава.</dd></div>
+            <div><dt>День собаки</dt><dd><b>3 нюхательные прогулки,</b> игры, контакт и спокойный отдых по её карте.</dd></div>
+            <div><dt>Что на вас</dt><dd><b>Почти ничего:</b> забираем от двери, кормим своим кормом, привозим чистую.</dd></div>
+          </dl>
+        </article>
       </div>
     </div>
   </section>
@@ -928,8 +907,8 @@ html.no-js .bot-fab,html.no-js .bot-open{display:none}
   <section class="sec" id="day" aria-labelledby="day-h">
     <div class="wrap">
       <div class="head">
-        <h2 id="day-h">Спокойный ритм без суеты</h2>
-        <p class="lead">Время забора и возврата подстраиваем под ваш график на знакомстве.</p>
+        <h2 id="day-h">Живой день без муштры и суеты</h2>
+        <p class="lead">Не просто «поела и поспала»: день чередует нагрузку для носа, общение в стае, контакт с человеком и тихий отдых.</p>
       </div>
 
       <div class="day__board">
@@ -939,21 +918,21 @@ html.no-js .bot-fab,html.no-js .bot-open{display:none}
               <span class="day__node" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><use href="#i-sun"/></svg></span>
               <h3>Утро</h3>
             </div>
-            <p>Забираем от двери. Встреча со знакомой компанией и первая длинная прогулка.</p>
+            <p>Забираем от двери в согласованное время. Встреча со знакомой компанией и первая длинная прогулка с новыми запахами и маршрутами.</p>
           </li>
           <li class="day__stop day__stop--day">
             <div class="day__stop-head">
               <span class="day__node" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><use href="#i-bowl"/></svg></span>
               <h3>День</h3>
             </div>
-            <p>Обед по карте собаки (корм покупаем сами), спокойный сон в домашнем уюте и вторая прогулка с играми.</p>
+            <p>Обед по карте (корм покупаем сами), тихий отдых без раздражителей, затем вторая прогулка, игры, расчёсывание или спокойный контакт. По случаю кидаем в чат кружочек с чем-то интересным.</p>
           </li>
           <li class="day__stop day__stop--evening">
             <div class="day__stop-head">
               <span class="day__node" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><use href="#i-moon"/></svg></span>
               <h3>Вечер</h3>
             </div>
-            <p>Третья прогулка, чистые лапы и доставка домой. Вы просто проводите вечер вместе.</p>
+            <p>Третья прогулка, чистые лапы и доставка домой. Вы встречаете довольную нагулянную собаку — остаётся просто любить её.</p>
           </li>
         </ol>
       </div>
@@ -963,26 +942,26 @@ html.no-js .bot-fab,html.no-js .bot-open{display:none}
   <section class="sec sec--white" id="five" aria-labelledby="five-h">
     <div class="wrap">
       <div class="head">
-        <h2 id="five-h">До пяти собак — камерный велнес-формат</h2>
-        <p class="lead">Маленький закрытый круг позволяет не «приглядывать между делом», а бережно вести состояние каждой собаки.</p>
+        <h2 id="five-h">До пяти собак — и в этом весь смысл</h2>
+        <p class="lead">Маленький закрытый круг позволяет не «приглядывать по остаточному принципу», а видеть настроение и потребности каждой.</p>
       </div>
 
       <div class="five__grid">
         <article class="five__card">
-          <h3>Полный фокус дня</h3>
-          <p>Постоянный куратор группы посвящает день только этим пяти собакам — без второй работы, сменного персонала и случайных помощников.</p>
+          <h3>Отлаженный ритм дня</h3>
+          <p>День заранее выстроен вокруг прогулок, общения, питания и отдыха группы — без спешки и случайных смен персонала.</p>
         </article>
         <article class="five__card">
-          <h3>Баланс активности и покоя</h3>
-          <p>Не гоним всех играть по расписанию: видим, кому нужен мяч и компания, а кому — спокойный контакт и отдых в тишине.</p>
+          <h3>Активность, нос и контакт</h3>
+          <p>Не гоним всех бегать бездумно: видим, кому нужны игры и поиск по запаху, а кому — расчёсывание, массаж или просто посидеть рядом.</p>
         </article>
         <article class="five__card">
-          <h3>Тонкий отбор по размеру</h3>
-          <p>Собираем собак близкого размера и совместимого нрава. Постоянный состав весь месяц снимает стресс от новых соседей.</p>
+          <h3>Постоянный состав</h3>
+          <p>Одни и те же собаки близкого размера и нрава весь месяц. Нет ежедневного напряжения от незнакомых новичков.</p>
         </article>
         <article class="five__card">
-          <h3>Карта благополучия</h3>
-          <p>Привычки, рацион, аллергии и самочувствие каждой собаки фиксируем в её профиле — чтобы замечать малейшие изменения.</p>
+          <h3>Карта особенностей</h3>
+          <p>Привычки, рацион, аллергии и самочувствие каждой собаки фиксируем в профиле — чтобы замечать малейшие изменения.</p>
         </article>
       </div>
     </div>
